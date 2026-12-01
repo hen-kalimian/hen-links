@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>רעיונות לצילום</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="הקיצורים">
+<meta name="theme-color" content="#fbfcfc">
+<style>
+  .fi{border-width:2px}
+  .fi h4{margin:10px 0 2px;font-family:'Rubik',sans-serif;font-size:13px;color:var(--gray-dark)}
+  .fi p{margin:0;font-size:14px;line-height:1.6}
+  .fi a.scriptlink{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--blue-dark)}
+  .fi textarea{min-height:52px;margin-top:12px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <a class="back" href="index.html">חזרה לקיצורים</a>
+  <h1 class="page-title">רעיונות לצילום</h1>
+  <div class="page-sub">פעילות שבחרת לצלם בעצמך, במקום להקליט רק וויס אובר. כשהסרטון מוכן, מדביקים כאן את הקישור אליו.</div>
+  <div id="main"><div class="lock">טוענת...</div></div>
+</div>
+<script type="module">
+import { $, getSecret, needKey, send, loadEnc, setSt } from './common.js';
+const k = getSecret(); const main = $('main');
+if (!k) { needKey(main); throw 0; }
+let d; try { d = await loadEnc(k, 'data.enc'); } catch (e) { main.innerHTML = '<div class="lock">אין עדיין נתונים. נסי שוב בעוד כמה דקות.</div>'; throw 0; }
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ideas = d.filmIdeas || [];
+if (!ideas.length) {
+  main.innerHTML = '<div class="lock">אין כרגע רעיון שמחכה לצילום. ברגע שתבחרי "אני אעלה את הסרטון בעצמי" בדף הפעילויות, הוא יופיע כאן.</div>';
+} else {
+  main.innerHTML = ideas.map(g => `<div class="box fi" data-id="${esc(g.id)}"><h3>${esc(g.title)}</h3>
+    <p>${esc(g.goal)}</p>
+    ${g.link ? `<a class="scriptlink" href="${esc(g.link)}" target="_blank" rel="noopener">לתסריט ולרעיונות לתמונות</a>` : ''}
+    <textarea placeholder="קישור לסרטון המוכן (כמו שמעלים בשאר התיבות)"></textarea>
+    <div class="row"><button class="btn mint" data-a="send">שליחה</button></div><div class="st"></div></div>`).join('');
+  main.querySelectorAll('.fi').forEach(el => {
+    const g = ideas.find(x => x.id === el.dataset.id), st = el.querySelector('.st'), ta = el.querySelector('textarea');
+    el.querySelector('[data-a=send]').onclick = async () => {
+      const text = ta.value.trim();
+      if (!text) { setSt(st, 'הדביקי קישור קודם', 'err'); return; }
+      el.querySelectorAll('button').forEach(b => b.disabled = true); setSt(st, 'שולחת...');
+      try { await send(k, { box: 'film-idea', ref: g.id, text }); setSt(st, 'נקלט, תודה', 'ok'); ta.value = ''; }
+      catch (er) { el.querySelectorAll('button').forEach(b => b.disabled = false); setSt(st, 'השליחה נכשלה, נסי שוב', 'err'); }
+    };
+  });
+}
+</script>
+</body>
+</html>
