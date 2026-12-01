@@ -21,7 +21,7 @@
   .top .back{margin:0}
   .top h1{margin:0;font-size:17px;color:var(--blue-dark)}
   .top .sp{width:70px}
-  #main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr) auto;gap:8px}
+  #main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr) auto;gap:8px}
   .tile{display:flex;flex-direction:column;gap:5px;min-height:0;min-width:0;padding:8px;border-radius:14px;border:1.5px solid transparent;box-shadow:0 1px 3px rgba(30,42,49,.06)}
   .tile h3{margin:0;font-family:'Rubik',sans-serif;font-size:13.5px;line-height:1.25;text-align:center}
   .tile textarea{flex:1 1 auto;min-height:0;width:100%;border:1.5px solid var(--border);border-radius:10px;padding:7px;font:inherit;font-size:13px;resize:none;background:#fff;color:var(--text)}
@@ -53,9 +53,11 @@ if (!k) { needKey(main); throw 0; }
 const BOXES = [
   { box: 'ad-raw', t: 'ממומן לפני עריכה', c: 'mint' },
   { box: 'ad-done', t: 'ממומן אחרי עריכה', c: 'mint' },
-  { box: 'vid-solo', t: 'אורגני לפני עריכה', c: 'blue' },
-  { box: 'organic-done', t: 'אורגני אחרי עריכה', c: 'blue' },
-  { box: 'vid-shoot', t: 'אורגני לצילום מפוסטי ליבה', c: 'gold' },
+  { box: 'org-fmt-raw', t: 'אורגני לפורמטים לפני עריכה', c: 'blue' },
+  { box: 'org-fmt-done', t: 'אורגני לפורמטים אחרי עריכה', c: 'blue' },
+  { box: 'uniq-raw', t: 'סרטון ייחודי ללא פורמטים (לפני עריכה)', c: 'gold' },
+  { box: 'uniq-done', t: 'סרטון ייחודי ללא פורמטים (אחרי עריכה)', c: 'gold' },
+  { box: 'vid-shoot', t: 'אורגני לצילום מפוסטי ליבה', c: 'rose' },
   { box: 'rec', t: 'המלצות', c: 'rose' },
   { box: 'other', t: 'קבצים נוספים', c: 'gray', file: true, wide: true },
 ];
