@@ -46,6 +46,16 @@
   .g-rose .group-title{color:#ae2f5f}.g-mint .group-title{color:#317255}.g-gold .group-title{color:#85601f}.g-blue .group-title{color:#386380}.g-gray .group-title{color:#3c4c57}
   .g-rose .dot{background:#ae2f5f}.g-mint .dot{background:#317255}.g-gold .dot{background:#85601f}.g-blue .dot{background:#386380}.g-gray .dot{background:#3c4c57}
 </style>
+<style id="rect-cards">
+/* 1.12.26 (חן): מלבנים נמוכים במקום ריבועים, פחות גלילה */
+html body .grid,html body .grid.grid-3,html body .grid.big{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:8px!important}
+html body .grid .card{flex-direction:row!important;aspect-ratio:auto!important;height:auto!important;min-height:56px!important;justify-content:flex-start!important;align-items:center!important;text-align:right!important;gap:9px!important;padding:8px 10px!important;border-radius:14px!important}
+html body .grid .card .icon{flex:0 0 auto!important;width:34px!important;height:34px!important;border-radius:10px!important}
+html body .grid .card .icon svg{width:20px!important;height:20px!important}
+html body .grid .card .label{min-width:0;font-size:13px!important;line-height:1.3!important}
+html body .grid .card .chip{font-size:10.5px!important;margin-top:1px!important}
+html body .grid .card.wide,html body .grid .card:last-child:nth-child(odd){grid-column:1/-1!important}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><filter id="pencil-rough" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6"/></filter></svg>
