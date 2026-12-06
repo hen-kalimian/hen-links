@@ -25,6 +25,7 @@
   .tile{display:flex;flex-direction:column;gap:5px;min-height:0;min-width:0;padding:8px;border-radius:14px;border:1.5px solid transparent;box-shadow:0 1px 3px rgba(30,42,49,.06)}
   .tile h3{margin:0;font-family:'Rubik',sans-serif;font-size:13.5px;line-height:1.25;text-align:center}
   .tile textarea{flex:1 1 auto;min-height:0;width:100%;border:1.5px solid var(--border);border-radius:10px;padding:7px;font:inherit;font-size:13px;resize:none;background:#fff;color:var(--text)}
+  .tile textarea.dg{flex:0 0 auto;height:40px;font-size:12px;border-style:dashed}
   .tile button{flex:0 0 auto;padding:7px 6px;border-radius:10px;border:0;color:#fff;font:600 13px 'Open Sans','Rubik',sans-serif;cursor:pointer}
   .tile button[disabled]{opacity:.5}
   .st{flex:0 0 auto;min-height:15px;font-size:12px;text-align:center;font-weight:600;margin:0}
@@ -58,8 +59,8 @@ const BOXES = [
   { box: 'uniq-raw', t: 'סרטון ייחודי ללא פורמטים (לפני עריכה)', c: 'gold' },
   { box: 'uniq-done', t: 'סרטון ייחודי ללא פורמטים (אחרי עריכה)', c: 'gold' },
   { box: 'vid-shoot', t: 'אורגני לצילום מפוסטי ליבה', c: 'rose' },
-  { box: 'rec', t: 'המלצות', c: 'rose' },
-  { box: 'other', t: 'קבצים נוספים', c: 'gray', file: true, wide: true },
+  { box: 'rec', t: 'המלצות', c: 'rose', noDesc: true },
+  { box: 'other', t: 'קבצים נוספים', c: 'gray', file: true, wide: true, noDesc: true },
 ];
 const sentKey = 'henlinks-sent';
 const sent = () => { try { return new Set(JSON.parse(localStorage.getItem(sentKey) || '[]')); } catch (e) { return new Set(); } };
@@ -74,13 +75,14 @@ function idsOf(box, text, file) {
 }
 main.innerHTML = BOXES.map(b => `<div class="tile t-${b.c}${b.wide ? ' wide' : ''}" data-box="${b.box}"><h3>${b.t}</h3>` +
   (b.wide ? `<div class="rowin"><textarea placeholder="קישור או הערה"></textarea>${b.file ? '<input type="file" class="f">' : ''}</div>` : `<textarea placeholder="הדביקי קישור"></textarea>`) +
+  (b.noDesc ? '' : `<textarea class="dg" placeholder="הנחיות לתיאור (לא חובה)"></textarea>`) +
   `<button>שליחה</button><p class="st"></p></div>`).join('');
 const say = (st, msg, cls) => { st.textContent = msg; st.className = 'st ' + (cls || ''); };
 main.querySelectorAll('.tile').forEach(el => {
-  const btn = el.querySelector('button'), ta = el.querySelector('textarea'), st = el.querySelector('.st'), f = el.querySelector('.f');
+  const btn = el.querySelector('button'), ta = el.querySelector('textarea'), dg = el.querySelector('textarea.dg'), st = el.querySelector('.st'), f = el.querySelector('.f');
   btn.onclick = async () => {
-    const text = ta.value.trim(), file = f && f.files[0];
-    if (!text && !file) { say(st, 'הדביקי קישור קודם', 'err'); return; }
+    const link = ta.value.trim(), guide = dg ? dg.value.trim() : '', text = link + (guide && link ? '\n---הנחיות לתיאור---\n' + guide : ''), file = f && f.files[0];
+    if (!link && !file) { say(st, 'הדביקי קישור קודם', 'err'); return; }
     if (file && file.size > 350 * 1024) { say(st, 'קובץ גדול מדי, שלחי קישור', 'err'); return; }
     const ids = idsOf(el.dataset.box, text, file), seen = sent();
     if (ids.length && ids.every(i => seen.has(i))) { say(st, 'קובץ זה כבר הועלה ונקלט', 'dup'); return; }
@@ -89,7 +91,7 @@ main.querySelectorAll('.tile').forEach(el => {
       const row = { box: el.dataset.box, text };
       if (file) { row.fileName = file.name; row.fileMime = file.type; row.file = await fileToB64(file); }
       await send(k, row);
-      remember(ids); ta.value = ''; if (f) f.value = ''; say(st, 'נקלט', 'ok');
+      remember(ids); ta.value = ''; if (dg) dg.value = ''; if (f) f.value = ''; say(st, 'נקלט', 'ok');
     } catch (e) { say(st, 'נכשל, נסי שוב', 'err'); }
     btn.disabled = false;
   };
