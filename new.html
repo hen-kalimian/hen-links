@@ -33,6 +33,7 @@ h3:first-of-type{margin-top:0}
 a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #B8236B;outline-offset:2px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tile{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit;background:#fff;border-radius:26px;padding:14px 10px 18px;box-shadow:0 6px 18px rgba(184,35,107,.10);transition:transform .15s}
+.tile:first-child:nth-last-child(5){grid-column:1/-1}
 .tile:hover{transform:translateY(-4px)}
 .tile img{width:min(132px,82%);aspect-ratio:1;object-fit:contain}
 .tile b{font-size:20px;line-height:1.25;margin-top:6px}
@@ -56,7 +57,8 @@ a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #B
 #chgSent b{display:block;color:#B8236B}
 footer{text-align:center;font-size:14px;color:#7A5A60;margin-top:26px}
 @media (min-width:860px){
- .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+ .tile:first-child:nth-last-child(5){grid-column:auto}
+ .tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
  .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
  section{padding:28px 24px}
 }
@@ -69,7 +71,7 @@ footer{text-align:center;font-size:14px;color:#7A5A60;margin-top:26px}
 <div id="wrap">
 <header><h1>הקיצורים של חן</h1>
 <nav class="nav"><a href="#daily">כל יום</a><a href="#film">לצלם</a><a href="#send">לשלוח</a><a href="#biz">העסק</a></nav></header>
-<section class="pink" id="daily"><h2>כל יום</h2><div class="tiles" id="kidsGroup"><a class="tile" href="#" target="_blank" rel="noopener" id="kidsLink" style="display:none"><img src="art/kids.png" alt=""><b>לוח הילדים שלי</b><small>אירועים, מערכת ומיילים</small></a><a class="tile" href="dash.html"><img src="art/dash.png" alt=""><b>דאשבורד קלוד</b><small>הצצה מהנייד</small></a><a class="tile" href="claude.html"><img src="art/upload.png" alt=""><b>העלאת חומרים</b><small>סרטונים, תמונות, המלצות</small></a><a class="tile" href="games.html"><img src="art/games.png" alt=""><b>אישור משחקים</b><small>הצעות חדשות לתוכנית</small></a></div></section>
+<section class="pink" id="daily"><h2>כל יום</h2><div class="tiles" id="kidsGroup"><a class="tile" href="week.html"><img src="art/week.png" alt=""><b>השבוע שלי</b><small>הלו״ז ממוצ״ש</small></a><a class="tile" href="#" target="_blank" rel="noopener" id="kidsLink" style="display:none"><img src="art/kids.png" alt=""><b>לוח הילדים שלי</b><small>אירועים, מערכת ומיילים</small></a><a class="tile" href="dash.html"><img src="art/dash.png" alt=""><b>דאשבורד קלוד</b><small>הצצה מהנייד</small></a><a class="tile" href="claude.html"><img src="art/upload.png" alt=""><b>העלאת חומרים</b><small>סרטונים, תמונות, המלצות</small></a><a class="tile" href="games.html"><img src="art/games.png" alt=""><b>אישור משחקים</b><small>הצעות חדשות לתוכנית</small></a></div></section>
 <div class="cols">
 <div>
 <section class="mint" id="film"><h2>לצלם ולהקליט</h2><div class="rows"><div class="row"><a class="main" href="shoot.html"><img src="art/shoot.png" alt=""><span><b>טקסטים לצילום</b><small>דיבור למצלמה</small></span></a></div><div class="row"><a class="main" href="film-ideas.html"><img src="art/ideas.png" alt=""><span><b>רעיונות לצילום</b><small>פעילויות שאת מצלמת</small></span></a></div><div class="row"><a class="main" href="#" target="_blank" rel="noopener" id="studio" style="display:none"><img src="art/studio.png" alt=""><span><b>אולפן הקלטות</b><small>הקול שלך למשחקים</small></span></a></div></div></section>

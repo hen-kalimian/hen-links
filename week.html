@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>השבוע שלי</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
+body{font-family:'Open Sans',sans-serif;color:#3A2225;background:#FEF6F5;padding:0 14px 40px}
+#wrap{max-width:640px;margin:0 auto}
+a.back{display:block;width:max-content;margin:18px auto 0;font:700 16px 'Rubik',sans-serif;text-decoration:none;color:#3A2225;background:#fff;border:2px solid #FBC5D6;border-radius:999px;padding:9px 18px}
+h1{font:800 38px 'Rubik',sans-serif;color:#D14175;text-align:center;margin-top:16px}
+.sub{text-align:center;font-size:15px;color:#7A5A60;margin:4px 0 8px}
+.day{border-radius:24px;padding:14px 16px;margin-top:12px;background:#FDE1EA}
+.day:nth-child(3n+2){background:#E3F5EC}.day:nth-child(3n){background:#E6F2FB}
+.day.today{border:3px solid #EF406E}
+.day h2{font:700 21px 'Rubik',sans-serif;text-align:center;margin-bottom:8px}
+.day p{background:#fff;border-radius:14px;padding:9px 12px;font-size:17px;line-height:1.5;margin-top:6px;overflow-wrap:anywhere}
+.day p.free{background:transparent;text-align:center;font-size:15px;color:#7A5A60;padding:2px}
+.empty{text-align:center;font-size:17px;margin-top:30px;line-height:1.6}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <a class="back" href="index.html">חזרה לקיצורים</a>
+  <h1>השבוע שלי</h1>
+  <div class="sub" id="sub"></div>
+  <div id="main"><div class="empty">טוענת...</div></div>
+</div>
+<script type="module">
+import { $, getSecret, needKey, loadEnc } from './common.js';
+const k = getSecret(), main = $('main');
+const note = t => { main.textContent = ''; const d = document.createElement('div'); d.className = 'empty'; d.textContent = t; main.appendChild(d); };
+if (!k) { needKey(main); throw 0; }
+let d; try { d = await loadEnc(k, 'data.enc'); } catch (e) { note('הלו״ז לא נטען. נסי שוב בעוד כמה דקות.'); throw 0; }
+if (!d.week) note('הלו״ז של השבוע עוד לא מוכן. הוא מתעדכן כאן בכל מוצאי שבת.');
+else {
+  const lines = d.week.text.split('\n').map(x => x.trim()), head = lines.shift() || '';
+  $('sub').textContent = head.replace(/^לו״ז השבוע \| /, '');
+  main.textContent = '';
+  const now = new Date(), today = now.getDate() + '.' + (now.getMonth() + 1);
+  let box = null;
+  for (const l of lines) {
+    if (!l) continue;
+    const h = l.match(/^\d+\. (.+)$/);
+    if (h && /(שבת|יום|מוצ)/.test(h[1])) {
+      box = document.createElement('section'); box.className = 'day';
+      if (h[1].endsWith(' ' + today)) box.classList.add('today');
+      const t = document.createElement('h2'); t.textContent = h[1]; box.appendChild(t); main.appendChild(box);
+    } else if (box) { const p = document.createElement('p'); p.textContent = l; if (l === 'ערב פנוי') p.className = 'free'; box.appendChild(p); }
+  }
+}
+</script>
+</body>
+</html>
