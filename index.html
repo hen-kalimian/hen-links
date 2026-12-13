@@ -38,6 +38,12 @@
   .lk .cp{flex-shrink:0;width:30px;height:30px;border-radius:50%;border:0;background:var(--gc);color:#fff;font-size:18px;font-weight:700;line-height:1;cursor:pointer;transition:transform .12s}
   .lk .cp:hover{transform:scale(1.08)}
   .lk .cp.done{background:#317255}
+  #chgText{width:100%;box-sizing:border-box;min-height:76px;border:1.5px solid #fbd9e4;border-radius:12px;padding:10px;font:inherit;font-size:16px;resize:vertical}
+  #chgSend{display:block;margin:8px auto 0;border:0;border-radius:999px;padding:10px 22px;background:#ae2f5f;color:#fff;font:700 14px 'Rubik',sans-serif;cursor:pointer}
+  #chgSend[disabled]{opacity:.5}
+  #chgMsg{text-align:center;font-size:13px;font-weight:600;min-height:18px;margin:6px 0}
+  #chgSent div{font-size:13px;background:#fef1f5;border:1px solid #fbd9e4;border-radius:12px;padding:7px 10px;margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+  #chgSent b{display:block;color:#ae2f5f}
   .g-rose{--gc:#ae2f5f;--gt:#fef1f5;--gb:#fbd9e4;--gi:#fde1ea}
   .g-mint{--gc:#317255;--gt:#f0faf5;--gb:#dcf0e6;--gi:#ddf3e9}
   .g-gold{--gc:#85601f;--gt:#fbf6e8;--gb:#f3e6bf;--gi:#f6ebc9}
@@ -64,6 +70,11 @@ html body .grid .card.wide,html body .grid .card:last-child:nth-child(odd){grid-
   <div class="page-sub">הכל במקום אחד, גם מהנייד</div>
   <div id="main">
 
+  <div class="group" id="kidsGroup" style="display:none">
+    <div class="grid">
+      <a class="card c-blue wide" id="kidsLink" href="#" target="_blank" rel="noopener"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="label">לוח הילדים שלי<span class="chip">אירועים, מערכת שעות ומיילים מעדיני</span></span></a>
+    </div>
+  </div>
   <div class="group">
     <div class="grid">
       <a class="card c-blue wide" href="http://talkwithkids.co.il/account/programs" target="_blank" rel="noopener"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 5.5 12 3l9 2.5v13L12 21l-9-2.5v-13Z"/><path d="M12 3v18"/></svg></span><span class="label">אזור הקורסים<span class="chip">באתר שלי</span></span></a>
@@ -112,6 +123,14 @@ html body .grid .card.wide,html body .grid .card:last-child:nth-child(odd){grid-
     </div>
   </div>
 
+  <div class="group lkgroup g-rose" id="chgBox" style="display:none">
+    <div class="group-title"><span class="dot"></span>שינוי בדף הקיצורים</div>
+    <textarea id="chgText" maxlength="1000" aria-label="מה לשנות בדף" placeholder="כתבי כאן כל שינוי: להוסיף קישור, להזיז, להסיר, לשנות שם או עיצוב"></textarea>
+    <button type="button" id="chgSend">לעדכן את הדף</button>
+    <p id="chgMsg" role="status"></p>
+    <div id="chgSent"></div>
+  </div>
+
   </div>
   <div class="footer-note">דף פרטי, לא מיועד לשיתוף</div>
 </div>
@@ -129,7 +148,49 @@ document.querySelectorAll('.lk .cp').forEach(function (b) {
 <script type="module">
 import { getSecret, loadEnc } from './common.js';
 const k = getSecret();
-if (k) loadEnc(k, 'data.enc').then(d => { try { localStorage.setItem('wg-owner', '1'); } catch (e) {} if (d.links && d.links.studio) { const a = document.getElementById('studio'); a.href = d.links.studio; a.style.display = ''; } }).catch(() => {});
+if (k) loadEnc(k, 'data.enc').then(d => { try { localStorage.setItem('wg-owner', '1'); } catch (e) {} if (d.links && d.links.studio) { const a = document.getElementById('studio'); a.href = d.links.studio; a.style.display = ''; }
+  if (d.links && d.links.kids) { document.getElementById('kidsLink').href = d.links.kids; document.getElementById('kidsGroup').style.display = ''; }
+  if (d.kb) changeBox(d.kb); }).catch(() => {});
+
+// תיבה ישירה לשינויים בדף (13.12.26): הבקשה נשלחת לאותו שרת של לוח הילדים, שנבדק כל כמה דקות
+function changeBox(kb) {
+  const $ = id => document.getElementById(id), box = $('chgBox'), ta = $('chgText'), btn = $('chgSend'), msg = $('chgMsg');
+  box.style.display = '';
+  const pend = () => { try { return JSON.parse(localStorage.getItem('links-pending') || '[]'); } catch (e) { return []; } };
+  const unb = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function replies() {
+    try {
+      const r = await fetch('/kids-board/mail.enc?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return [];
+      const j = await r.json();
+      const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(kb.key), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: unb(j.salt), iterations: 600000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb(j.iv) }, key, unb(j.ct));
+      const t = await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+      return (JSON.parse(t).replies || []).filter(x => x.where === 'links');
+    } catch (e) { return []; }
+  }
+  async function show() {
+    const done = await replies(), texts = done.map(x => x.text);
+    const wait = pend().filter(p => !texts.includes(p.text) && Date.now() - p.at < 3 * 86400e3);
+    localStorage.setItem('links-pending', JSON.stringify(wait));
+    const list = $('chgSent'); list.textContent = '';
+    const add = (head, text) => { const d = document.createElement('div'), b = document.createElement('b'); b.textContent = head; d.append(b, document.createTextNode(text)); list.appendChild(d); };
+    wait.slice().reverse().forEach(p => add('התקבל, העדכון בדרך (בדרך כלל כמה דקות)', p.text));
+    done.slice(-3).reverse().forEach(x => add(x.done, 'ביקשת: ' + x.text));
+  }
+  btn.onclick = async () => {
+    const text = ta.value.trim(); if (!text) { msg.textContent = 'כתבי מה לשנות.'; return; }
+    btn.disabled = true; msg.textContent = 'שולחים...';
+    try {
+      const r = await (await fetch(kb.api, { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: kb.key, action: 'note', kids: 'links-page', text }) })).json();
+      if (!r.ok) throw new Error();
+      const p = pend(); p.push({ text, at: Date.now() }); localStorage.setItem('links-pending', JSON.stringify(p));
+      ta.value = ''; msg.textContent = 'נשלח. הדף יתעדכן לבד.'; show();
+    } catch (e) { msg.textContent = 'לא הצלחנו לשלוח. נסי שוב.'; }
+    btn.disabled = false;
+  };
+  show(); setInterval(() => { if (!document.hidden) show(); }, 60000);
+}
 </script>
 </body>
 </html>
