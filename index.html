@@ -175,7 +175,7 @@ function changeBox(kb) {
     localStorage.setItem('links-pending', JSON.stringify(wait));
     const list = $('chgSent'); list.textContent = '';
     const add = (head, text) => { const d = document.createElement('div'), b = document.createElement('b'); b.textContent = head; d.append(b, document.createTextNode(text)); list.appendChild(d); };
-    wait.slice().reverse().forEach(p => add('התקבל, העדכון בדרך (בדרך כלל כמה דקות)', p.text));
+    wait.slice().reverse().forEach(p => add('התקבל, העדכון בדרך (בדרך כלל תוך 10 עד 15 דקות)', p.text));
     done.slice(-3).reverse().forEach(x => add(x.done, 'ביקשת: ' + x.text));
   }
   btn.onclick = async () => {
