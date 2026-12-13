@@ -7,146 +7,121 @@
 <title>הקיצורים של חן</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="הקיצורים">
 <meta name="theme-color" content="#fbfcfc">
 <style>
-  .card.wide{grid-column:1/-1;aspect-ratio:auto;flex-direction:row;gap:16px;padding:16px 18px;min-height:88px}
-  .card.wide .label{font-size:18px}
-  .grid.big{gap:12px}
-  .grid.big .card{aspect-ratio:1.4}
-  .grid.big .card .label{font-size:15.5px}
-  .grid.big .card .chip{font-size:11.5px}
-  .grid.big .card .icon{width:56px;height:56px}
-  .grid.big .card .icon svg{width:30px;height:30px}
-  .grid.big .card:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:3.1}
-  /* רשימה צפופה: שני פריטים בשורה, שורה צרה, ו-+ להעתקת הקישור (חן, 23.11.26). צבע אחד לכל קבוצה */
-  .lkgroup{margin-bottom:16px}
-  .lkgroup .group-title{margin-bottom:7px}
-  .lkgroup .group-title .cnt{font-weight:600;opacity:.6;font-size:11px}
-  .lklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-  @media (max-width:330px){.lklist{grid-template-columns:1fr}}
-  .lk{display:flex;align-items:center;gap:6px;padding:6px 7px 6px 6px;min-height:46px;min-width:0;background:var(--gt);border:1.5px solid var(--gb);border-radius:12px}
-  .lk .main{flex:1;min-width:0;display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--gc)}
-  .lk .ic{flex-shrink:0;width:30px;height:30px;border-radius:9px;background:var(--gi);display:flex;align-items:center;justify-content:center}
-  .lk .ic svg{width:17px;height:17px;fill:none;stroke:var(--pencil);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-  .lk .tx{min-width:0;font-size:12.5px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
-  .lk .tx small{display:block;font-size:10px;font-weight:600;opacity:.75;margin-top:1px}
-  .lk .cp{flex-shrink:0;width:30px;height:30px;border-radius:50%;border:0;background:var(--gc);color:#fff;font-size:18px;font-weight:700;line-height:1;cursor:pointer;transition:transform .12s}
-  .lk .cp:hover{transform:scale(1.08)}
-  .lk .cp.done{background:#317255}
-  #chgText{width:100%;box-sizing:border-box;min-height:76px;border:1.5px solid #fbd9e4;border-radius:12px;padding:10px;font:inherit;font-size:16px;resize:vertical}
-  #chgSend{display:block;margin:8px auto 0;border:0;border-radius:999px;padding:10px 22px;background:#ae2f5f;color:#fff;font:700 14px 'Rubik',sans-serif;cursor:pointer}
-  #chgSend[disabled]{opacity:.5}
-  #chgMsg{text-align:center;font-size:13px;font-weight:600;min-height:18px;margin:6px 0}
-  #chgSent div{font-size:13px;background:#fef1f5;border:1px solid #fbd9e4;border-radius:12px;padding:7px 10px;margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
-  #chgSent b{display:block;color:#ae2f5f}
-  .g-rose{--gc:#ae2f5f;--gt:#fef1f5;--gb:#fbd9e4;--gi:#fde1ea}
-  .g-mint{--gc:#317255;--gt:#f0faf5;--gb:#dcf0e6;--gi:#ddf3e9}
-  .g-gold{--gc:#85601f;--gt:#fbf6e8;--gb:#f3e6bf;--gi:#f6ebc9}
-  .g-blue{--gc:#386380;--gt:#f0f7fb;--gb:#dceaf2;--gi:#e0eef5}
-  .g-gray{--gc:#3c4c57;--gt:#f5fafa;--gb:#e3eeee;--gi:#eaf3f7}
-  .g-rose .group-title{color:#ae2f5f}.g-mint .group-title{color:#317255}.g-gold .group-title{color:#85601f}.g-blue .group-title{color:#386380}.g-gray .group-title{color:#3c4c57}
-  .g-rose .dot{background:#ae2f5f}.g-mint .dot{background:#317255}.g-gold .dot{background:#85601f}.g-blue .dot{background:#386380}.g-gray .dot{background:#3c4c57}
-</style>
-<style id="rect-cards">
-/* 1.12.26 (חן): מלבנים נמוכים במקום ריבועים, פחות גלילה */
-html body .grid,html body .grid.grid-3,html body .grid.big{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:8px!important}
-html body .grid .card{flex-direction:row!important;aspect-ratio:auto!important;height:auto!important;min-height:56px!important;justify-content:flex-start!important;align-items:center!important;text-align:right!important;gap:9px!important;padding:8px 10px!important;border-radius:14px!important}
-html body .grid .card .icon{flex:0 0 auto!important;width:34px!important;height:34px!important;border-radius:10px!important}
-html body .grid .card .icon svg{width:20px!important;height:20px!important}
-html body .grid .card .label{min-width:0;font-size:13px!important;line-height:1.3!important}
-html body .grid .card .chip{font-size:10.5px!important;margin-top:1px!important}
-html body .grid .card.wide,html body .grid .card:last-child:nth-child(odd){grid-column:1/-1!important}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Open Sans',sans-serif;color:#3A2225;background:#FEF6F5;padding:0 16px 40px}
+h1,h2,h3,b,button,.nav a{font-family:'Rubik',sans-serif}
+#wrap{max-width:1080px;margin:0 auto}
+header{text-align:center;padding:30px 0 6px}
+h1{font-size:clamp(34px,7vw,48px);font-weight:800;color:#D14175;line-height:1.15}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 6px}
+.nav a{font-size:17px;font-weight:700;text-decoration:none;color:#3A2225;background:#fff;border:2px solid #FBC5D6;border-radius:999px;padding:10px 18px}
+section{border-radius:32px;padding:22px 16px;margin-top:24px;scroll-margin-top:12px}
+h2{font-size:28px;font-weight:800;text-align:center;margin-bottom:18px}
+h3{font-size:19px;font-weight:700;text-align:center;margin:20px 0 10px;color:#386380}
+h3:first-of-type{margin-top:0}
+.pink{background:#FDE1EA}.pink h2{color:#B8236B}
+.mint{background:#E3F5EC}.mint h2{color:#2F7A5B}
+.blue{background:#E6F2FB}.blue h2{color:#386380}
+.butter{background:#FDF6DC}.butter h2{color:#85601F}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #B8236B;outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit;background:#fff;border-radius:26px;padding:14px 10px 18px;box-shadow:0 6px 18px rgba(184,35,107,.10);transition:transform .15s}
+.tile:first-child:nth-last-child(5){grid-column:1/-1}
+.tile:hover{transform:translateY(-4px)}
+.tile img{width:min(132px,82%);aspect-ratio:1;object-fit:contain}
+.tile b{font-size:20px;line-height:1.25;margin-top:6px}
+.tile small{font-size:14px;color:#7A5A60;margin-top:5px;line-height:1.35}
+.rows{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:22px;padding:10px 12px;min-height:88px}
+.row .main{flex:1;min-width:0;display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+.row img{width:66px;height:66px;object-fit:contain;flex:none}
+.row span{min-width:0}
+.row b{display:block;font-size:20px;line-height:1.25}
+.row small{display:block;font-size:14.5px;color:#6E5A62;margin-top:2px;line-height:1.35}
+.cp{flex:none;border:0;border-radius:999px;background:#EF406E;color:#fff;font-size:16px;font-weight:700;padding:12px 16px;min-width:88px;cursor:pointer}
+.cp.done{background:#2F7A5B}
+.note{text-align:center;font-size:15px;color:#386380;margin:-10px 0 16px}
+.change{background:#fff;border:2px solid #FBC5D6}.change h2{color:#B8236B;font-size:23px}
+#chgText{width:100%;min-height:110px;border:2px solid #FBC5D6;border-radius:18px;padding:14px;font:inherit;font-size:18px;resize:vertical}
+#chgSend{display:block;margin:12px auto 0;border:0;border-radius:999px;padding:14px 32px;background:#D14175;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+#chgSend[disabled]{opacity:.5}
+#chgMsg{text-align:center;font-size:15px;font-weight:600;min-height:22px;margin:8px 0}
+#chgSent div{font-size:15px;background:#FEF1F5;border-radius:14px;padding:10px 14px;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#chgSent b{display:block;color:#B8236B}
+footer{text-align:center;font-size:14px;color:#7A5A60;margin-top:26px}
+@media (min-width:860px){
+ .tile:first-child:nth-last-child(5){grid-column:auto}
+ .tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+ .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+ section{padding:28px 24px}
+}
+@media (max-width:480px){.nav{gap:6px;flex-wrap:nowrap}.nav a{font-size:15px;padding:9px 12px;white-space:nowrap}}
+@media (max-width:370px){.tiles{grid-template-columns:1fr}.row .main{gap:8px}.row img{width:50px;height:50px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}}
+/* 13.12 (חן): מעודן וקצת קטן יותר */
+body{background:#FFFAF9}
+#wrap{max-width:940px}
+header{padding-top:22px}
+h1{font-size:clamp(29px,6vw,40px);font-weight:700}
+.nav{gap:8px;margin:12px 0 2px}
+.nav a{font-size:15px;font-weight:500;border-width:1px;padding:7px 15px}
+section{border-radius:24px;padding:16px 12px;margin-top:18px}
+h2{font-size:22px;font-weight:700;margin-bottom:12px}
+h3{font-size:16px;font-weight:500;margin:14px 0 8px}
+.pink{background:#FEF0F4}.mint{background:#F0F9F5}.blue{background:#F0F7FC}.butter{background:#FEFAEB}
+.tiles{gap:10px}
+.tile{border-radius:20px;padding:10px 8px 13px;box-shadow:0 2px 10px rgba(184,35,107,.07)}
+.tile:hover{transform:translateY(-2px)}
+.tile img{width:min(98px,66%)}
+.tile b{font-size:17px;font-weight:500;margin-top:4px}
+.tile small{font-size:13px;margin-top:3px}
+.rows{gap:8px}
+.row{border-radius:17px;padding:7px 11px;min-height:68px}
+.row .main{gap:12px}
+.row img{width:50px;height:50px}
+.row b{font-size:17px;font-weight:500}
+.row small{font-size:13px;margin-top:1px}
+.cp{font-size:14px;font-weight:500;padding:8px 13px;min-width:74px}
+.note{font-size:13.5px;margin:-6px 0 10px}
+.change{border-width:1px}.change h2{font-size:19px}
+#chgText{min-height:84px;font-size:16px;border-width:1px;border-radius:14px}
+#chgSend{font-size:16px;font-weight:500;padding:11px 26px}
+footer{font-size:13px;margin-top:18px}
+@media (min-width:860px){.tiles{gap:12px}.cols{gap:18px}section{padding:20px 18px}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute"><filter id="pencil-rough" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6"/></filter></svg>
 <div id="wrap">
-  <h1 class="page-title">הקיצורים של חן</h1>
-  <div class="page-sub">הכל במקום אחד, גם מהנייד</div>
-  <div id="main">
-
-  <div class="group">
-    <div class="grid">
-      <a class="card c-rose wide" href="week.html"><span class="icon"><img src="art/week.png" alt="" style="width:100%;height:100%;object-fit:contain"></span><span class="label">השבוע שלי<span class="chip">הלו״ז ממוצ״ש</span></span></a>
-    </div>
-  </div>
-  <div class="group" id="kidsGroup" style="display:none">
-    <div class="grid">
-      <a class="card c-blue wide" id="kidsLink" href="#" target="_blank" rel="noopener"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="label">לוח הילדים שלי<span class="chip">אירועים, מערכת שעות ומיילים מעדיני</span></span></a>
-    </div>
-  </div>
-  <div class="group">
-    <div class="grid">
-      <a class="card c-blue wide" href="http://talkwithkids.co.il/account/programs" target="_blank" rel="noopener"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 5.5 12 3l9 2.5v13L12 21l-9-2.5v-13Z"/><path d="M12 3v18"/></svg></span><span class="label">אזור הקורסים<span class="chip">באתר שלי</span></span></a>
-    </div>
-  </div>
-  <div class="group">
-    <div class="group-title" style="color:var(--blue-dark)"><span class="dot" style="background:var(--blue-dark)"></span>עסק ומשלוחים</div>
-    <div class="grid big">
-      <a class="card c-blue" href="http://talkwithkids.co.il/orders" target="_blank" rel="noopener"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H6"/></svg></span><span class="label">מערכת הזמנות<span class="chip">טוני</span></span></a>
-      <a class="card c-blue" href="https://crm.tapuzdelivery.co.il/Baldar/Login.aspx?ReturnUrl=%2fBaldar%2fNewDelivery.aspx" target="_blank" rel="noopener"><span class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="12" height="9" rx="1.5"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span><span class="label">משלוחים<span class="chip">תפוז</span></span></a>
-    </div>
-  </div>
-  <div class="group">
-    <div class="group-title" style="color:var(--rose-dark)"><span class="dot" style="background:var(--rose-dark)"></span>תוכן ועבודה עם קלוד</div>
-    <div class="grid big">
-      <a class="card c-rose" href="dash.html"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 13l3-3 3 2 4-5"/></svg></span><span class="label">דאשבורד קלוד<span class="chip">הצצה מהנייד</span></span></a>
-      <a class="card c-rose" href="claude.html"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></span><span class="label">העלאת חומרים<span class="chip">סרטונים, תמונות, המלצות</span></span></a>
-      <a class="card c-rose" href="shoot.html"><span class="icon"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2"/><path d="m15.5 11 6-3.5v9l-6-3.5Z"/></svg></span><span class="label">טקסטים לצילום<span class="chip">דיבור למצלמה</span></span></a>
-      <a class="card c-rose" href="games.html"><span class="icon"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg></span><span class="label">אישור משחקים<span class="chip">הצעות חדשות לתוכנית</span></span></a>
-      <a class="card c-rose" href="film-ideas.html"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3Z"/></svg></span><span class="label">רעיונות לצילום<span class="chip">פעילויות שאת מצלמת בעצמך</span></span></a>
-    </div>
-  </div>
-  <div class="group">
-    <div class="group-title" style="color:var(--gold-dark)"><span class="dot" style="background:var(--gold-dark)"></span>צוות, הקלטות ומשחקים</div>
-    <div class="grid big">
-      <a class="card c-gold" href="https://hen-kalimian.github.io/team-quicklinks-portal/" target="_blank" rel="noopener"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.2c.6-.2 1.3-.2 2-.2 2.2 0 4 1.8 4 4"/></svg></span><span class="label">קיצורי צוות<span class="chip">הדף של הצוות שלי</span></span></a>
-      <a class="card c-gold" href="https://nextlevelclub.co.il/recordings" target="_blank" rel="noopener"><span class="icon"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="label">נקסט לבל<span class="chip">הקלטות המועדון</span></span></a>
-      <a class="card c-gold" id="studio" href="#" style="display:none" target="_blank" rel="noopener"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9.5 8.5 6 3.5-6 3.5v-7Z"/></svg></span><span class="label">אולפן הקלטות<span class="chip">הקלטת הקול למשחקים</span></span></a>
-    </div>
-  </div>
-  <div class="group lkgroup g-mint">
-    <div class="group-title"><span class="dot"></span>לשליחה ללקוחות <span class="cnt">ה-+ מעתיק את הקישור</span></div>
-    <div class="lklist">
-      <div class="lk"><a class="main" href="https://www.talkwithkids.co.il/free-test" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="tx">המבדק<small>ישר למבדק עצמו</small></span></a><button class="cp" type="button" aria-label="העתקת קישור">+</button></div>
-      <div class="lk"><a class="main" href="https://www.talkwithkids.co.il/free-tutorial" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5v-7Z"/></svg></span><span class="tx">הדרכה חינמית<small>להורים</small></span></a><button class="cp" type="button" aria-label="העתקת קישור">+</button></div>
-      <div class="lk"><a class="main" href="https://www.talkwithkids.co.il/letters1" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 19 12 5l7 14M8 14h8"/></svg></span><span class="tx">משחקי אותיות<small>הדף החדש</small></span></a><button class="cp" type="button" aria-label="העתקת קישור">+</button></div>
-    </div>
-  </div>
-
-  <div class="group lkgroup g-gray">
-    <div class="group-title"><span class="dot"></span>הכשרה, מעקב ומיפוי <span class="cnt">ה-+ מעתיק את הקישור</span></div>
-    <div class="lklist">
-      <div class="lk"><a class="main" href="https://hen-kalimian.github.io/writing-games/progress/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-4 3 2 5-6"/></svg></span><span class="tx">מעקב התקדמות<small>חינם, לכולן</small></span></a><button class="cp" type="button" aria-label="העתקת קישור">+</button></div>
-      <div class="lk"><a class="main" href="https://hen-kalimian.github.io/writing-games/checklist/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span><span class="tx">צ'קליסט הכשרה<small>למשתתפות</small></span></a><button class="cp" type="button" aria-label="העתקת קישור">+</button></div>
-      <div class="lk"><a class="main" href="https://hen-kalimian.github.io/writing-games/mapping/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></span><span class="tx">כלי המיפוי<small>בתשלום, לא לשליחה</small></span></a><button class="cp" type="button" aria-label="העתקת קישור">+</button></div>
-    </div>
-  </div>
-
-  <div class="group lkgroup g-rose" id="chgBox" style="display:none">
-    <div class="group-title"><span class="dot"></span>שינוי בדף הקיצורים</div>
-    <textarea id="chgText" maxlength="1000" aria-label="מה לשנות בדף" placeholder="כתבי כאן כל שינוי: להוסיף קישור, להזיז, להסיר, לשנות שם או עיצוב"></textarea>
-    <button type="button" id="chgSend">לעדכן את הדף</button>
-    <p id="chgMsg" role="status"></p>
-    <div id="chgSent"></div>
-  </div>
-
-  </div>
-  <div class="footer-note">דף פרטי, לא מיועד לשיתוף</div>
+<header><h1>הקיצורים של חן</h1>
+<nav class="nav"><a href="#daily">כל יום</a><a href="#film">לצלם</a><a href="#send">לשלוח</a><a href="#biz">העסק</a></nav></header>
+<section class="pink" id="daily"><h2>כל יום</h2><div class="tiles" id="kidsGroup"><a class="tile" href="week.html"><img src="art/week.png" alt=""><b>השבוע שלי</b><small>הלו״ז ממוצ״ש</small></a><a class="tile" href="#" target="_blank" rel="noopener" id="kidsLink" style="display:none"><img src="art/kids.png" alt=""><b>לוח הילדים שלי</b><small>אירועים, מערכת ומיילים</small></a><a class="tile" href="dash.html"><img src="art/dash.png" alt=""><b>דאשבורד קלוד</b><small>הצצה מהנייד</small></a><a class="tile" href="claude.html"><img src="art/upload.png" alt=""><b>העלאת חומרים</b><small>סרטונים, תמונות, המלצות</small></a><a class="tile" href="games.html"><img src="art/games.png" alt=""><b>אישור משחקים</b><small>הצעות חדשות לתוכנית</small></a></div></section>
+<div class="cols">
+<div>
+<section class="mint" id="film"><h2>לצלם ולהקליט</h2><div class="rows"><div class="row"><a class="main" href="shoot.html"><img src="art/shoot.png" alt=""><span><b>טקסטים לצילום</b><small>דיבור למצלמה</small></span></a></div><div class="row"><a class="main" href="film-ideas.html"><img src="art/ideas.png" alt=""><span><b>רעיונות לצילום</b><small>פעילויות שאת מצלמת</small></span></a></div><div class="row"><a class="main" href="#" target="_blank" rel="noopener" id="studio" style="display:none"><img src="art/studio.png" alt=""><span><b>אולפן הקלטות</b><small>הקול שלך למשחקים</small></span></a></div></div></section>
+<section class="butter" id="biz"><h2>העסק והצוות</h2><div class="rows"><div class="row"><a class="main" href="http://talkwithkids.co.il/orders" target="_blank" rel="noopener"><img src="art/orders.png" alt=""><span><b>מערכת הזמנות</b><small>טוני</small></span></a></div><div class="row"><a class="main" href="https://crm.tapuzdelivery.co.il/Baldar/Login.aspx?ReturnUrl=%2fBaldar%2fNewDelivery.aspx" target="_blank" rel="noopener"><img src="art/van.png" alt=""><span><b>משלוחים</b><small>תפוז</small></span></a></div><div class="row"><a class="main" href="http://talkwithkids.co.il/account/programs" target="_blank" rel="noopener"><img src="art/courses.png" alt=""><span><b>אזור הקורסים</b><small>באתר שלי</small></span></a></div><div class="row"><a class="main" href="https://hen-kalimian.github.io/team-quicklinks-portal/" target="_blank" rel="noopener"><img src="art/team.png" alt=""><span><b>קיצורי צוות</b><small>הדף של הצוות שלי</small></span></a></div><div class="row"><a class="main" href="https://nextlevelclub.co.il/recordings" target="_blank" rel="noopener"><img src="art/recordings.png" alt=""><span><b>נקסט לבל</b><small>הקלטות המועדון</small></span></a></div></div></section>
+</div>
+<section class="blue" id="send"><h2>לשלוח</h2><p class="note">הכפתור הוורוד מעתיק את הקישור</p><h3>להורים</h3><div class="rows"><div class="row"><a class="main" href="https://www.talkwithkids.co.il/free-test" target="_blank" rel="noopener"><img src="art/test.png" alt=""><span><b>המבדק</b><small>ישר למבדק עצמו</small></span></a><button class="cp" type="button">העתקה</button></div><div class="row"><a class="main" href="https://www.talkwithkids.co.il/free-tutorial" target="_blank" rel="noopener"><img src="art/tutorial.png" alt=""><span><b>הדרכה חינמית</b><small>להורים</small></span></a><button class="cp" type="button">העתקה</button></div><div class="row"><a class="main" href="https://www.talkwithkids.co.il/letters1" target="_blank" rel="noopener"><img src="art/letters.png" alt=""><span><b>משחקי אותיות</b><small>הדף החדש</small></span></a><button class="cp" type="button">העתקה</button></div></div><h3>להכשרה</h3><div class="rows"><div class="row"><a class="main" href="https://hen-kalimian.github.io/writing-games/progress/" target="_blank" rel="noopener"><img src="art/progress.png" alt=""><span><b>מעקב התקדמות</b><small>חינם, לכולן</small></span></a><button class="cp" type="button">העתקה</button></div><div class="row"><a class="main" href="https://hen-kalimian.github.io/writing-games/checklist/" target="_blank" rel="noopener"><img src="art/checklist.png" alt=""><span><b>צ׳קליסט הכשרה</b><small>למשתתפות</small></span></a><button class="cp" type="button">העתקה</button></div><div class="row"><a class="main" href="https://hen-kalimian.github.io/writing-games/mapping/" target="_blank" rel="noopener"><img src="art/mapping.png" alt=""><span><b>כלי המיפוי</b><small>בתשלום, לא לשליחה</small></span></a><button class="cp" type="button">העתקה</button></div></div></section>
+</div>
+<section class="change" id="chgBox" style="display:none"><h2>לשנות משהו בדף</h2>
+<textarea id="chgText" maxlength="1000" aria-label="מה לשנות בדף" placeholder="כתבי כאן כל שינוי: להוסיף קישור, להזיז, להסיר, לשנות שם או עיצוב"></textarea>
+<button type="button" id="chgSend">לעדכן את הדף</button><p id="chgMsg" role="status"></p><div id="chgSent"></div></section>
+<footer>דף פרטי, לא מיועד לשיתוף</footer>
 </div>
 <script>
-document.querySelectorAll('.lk .cp').forEach(function (b) {
+document.querySelectorAll('.cp').forEach(function (b) {
   b.addEventListener('click', async function () {
-    var a = b.parentNode.querySelector('a.main'), u = a.href;
+    var u = b.parentNode.querySelector('a.main').href;
     try { await navigator.clipboard.writeText(u); }
-    catch (e) { var t = document.createElement('textarea'); t.value = u; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (er) {} document.body.removeChild(t); }
-    b.textContent = '✓'; b.classList.add('done');
-    setTimeout(function () { b.textContent = '+'; b.classList.remove('done'); }, 1400);
+    catch (e) { var t = document.createElement('textarea'); t.value = u; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (er) {} t.remove(); }
+    b.textContent = 'הועתק ✓'; b.classList.add('done');
+    setTimeout(function () { b.textContent = 'העתקה'; b.classList.remove('done'); }, 1400);
   });
 });
 </script>
@@ -154,7 +129,7 @@ document.querySelectorAll('.lk .cp').forEach(function (b) {
 import { getSecret, loadEnc } from './common.js';
 const k = getSecret();
 if (k) loadEnc(k, 'data.enc').then(d => { try { localStorage.setItem('wg-owner', '1'); } catch (e) {} if (d.links && d.links.studio) { const a = document.getElementById('studio'); a.href = d.links.studio; a.style.display = ''; }
-  if (d.links && d.links.kids) { document.getElementById('kidsLink').href = d.links.kids; document.getElementById('kidsGroup').style.display = ''; }
+  if (d.links && d.links.kids) { document.getElementById('kidsLink').href = d.links.kids; document.getElementById('kidsLink').style.display = ''; }
   if (d.kb) changeBox(d.kb); }).catch(() => {});
 
 // תיבה ישירה לשינויים בדף (13.12.26): הבקשה נשלחת לאותו שרת של לוח הילדים, שנבדק כל כמה דקות

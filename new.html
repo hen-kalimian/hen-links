@@ -65,6 +65,36 @@ footer{text-align:center;font-size:14px;color:#7A5A60;margin-top:26px}
 @media (max-width:480px){.nav{gap:6px;flex-wrap:nowrap}.nav a{font-size:15px;padding:9px 12px;white-space:nowrap}}
 @media (max-width:370px){.tiles{grid-template-columns:1fr}.row .main{gap:8px}.row img{width:50px;height:50px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}}
+/* 13.12 (חן): מעודן וקצת קטן יותר */
+body{background:#FFFAF9}
+#wrap{max-width:940px}
+header{padding-top:22px}
+h1{font-size:clamp(29px,6vw,40px);font-weight:700}
+.nav{gap:8px;margin:12px 0 2px}
+.nav a{font-size:15px;font-weight:500;border-width:1px;padding:7px 15px}
+section{border-radius:24px;padding:16px 12px;margin-top:18px}
+h2{font-size:22px;font-weight:700;margin-bottom:12px}
+h3{font-size:16px;font-weight:500;margin:14px 0 8px}
+.pink{background:#FEF0F4}.mint{background:#F0F9F5}.blue{background:#F0F7FC}.butter{background:#FEFAEB}
+.tiles{gap:10px}
+.tile{border-radius:20px;padding:10px 8px 13px;box-shadow:0 2px 10px rgba(184,35,107,.07)}
+.tile:hover{transform:translateY(-2px)}
+.tile img{width:min(98px,66%)}
+.tile b{font-size:17px;font-weight:500;margin-top:4px}
+.tile small{font-size:13px;margin-top:3px}
+.rows{gap:8px}
+.row{border-radius:17px;padding:7px 11px;min-height:68px}
+.row .main{gap:12px}
+.row img{width:50px;height:50px}
+.row b{font-size:17px;font-weight:500}
+.row small{font-size:13px;margin-top:1px}
+.cp{font-size:14px;font-weight:500;padding:8px 13px;min-width:74px}
+.note{font-size:13.5px;margin:-6px 0 10px}
+.change{border-width:1px}.change h2{font-size:19px}
+#chgText{min-height:84px;font-size:16px;border-width:1px;border-radius:14px}
+#chgSend{font-size:16px;font-weight:500;padding:11px 26px}
+footer{font-size:13px;margin-top:18px}
+@media (min-width:860px){.tiles{gap:12px}.cols{gap:18px}section{padding:20px 18px}}
 </style>
 </head>
 <body>
