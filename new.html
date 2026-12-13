@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>הקיצורים של חן (הצעה)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="הקיצורים">
+<meta name="theme-color" content="#fbfcfc">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Open Sans',sans-serif;color:#3A2225;background:#FEF6F5;padding:0 16px 40px}
+h1,h2,h3,b,button,.nav a{font-family:'Rubik',sans-serif}
+#wrap{max-width:1080px;margin:0 auto}
+header{text-align:center;padding:30px 0 6px}
+h1{font-size:clamp(34px,7vw,48px);font-weight:800;color:#D14175;line-height:1.15}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 6px}
+.nav a{font-size:17px;font-weight:700;text-decoration:none;color:#3A2225;background:#fff;border:2px solid #FBC5D6;border-radius:999px;padding:10px 18px}
+section{border-radius:32px;padding:22px 16px;margin-top:24px;scroll-margin-top:12px}
+h2{font-size:28px;font-weight:800;text-align:center;margin-bottom:18px}
+h3{font-size:19px;font-weight:700;text-align:center;margin:20px 0 10px;color:#386380}
+h3:first-of-type{margin-top:0}
+.pink{background:#FDE1EA}.pink h2{color:#B8236B}
+.mint{background:#E3F5EC}.mint h2{color:#2F7A5B}
+.blue{background:#E6F2FB}.blue h2{color:#386380}
+.butter{background:#FDF6DC}.butter h2{color:#85601F}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #B8236B;outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit;background:#fff;border-radius:26px;padding:14px 10px 18px;box-shadow:0 6px 18px rgba(184,35,107,.10);transition:transform .15s}
+.tile:hover{transform:translateY(-4px)}
+.tile img{width:min(132px,82%);aspect-ratio:1;object-fit:contain}
+.tile b{font-size:20px;line-height:1.25;margin-top:6px}
+.tile small{font-size:14px;color:#7A5A60;margin-top:5px;line-height:1.35}
+.rows{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:22px;padding:10px 12px;min-height:88px}
+.row .main{flex:1;min-width:0;display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+.row img{width:66px;height:66px;object-fit:contain;flex:none}
+.row span{min-width:0}
+.row b{display:block;font-size:20px;line-height:1.25}
+.row small{display:block;font-size:14.5px;color:#6E5A62;margin-top:2px;line-height:1.35}
+.cp{flex:none;border:0;border-radius:999px;background:#EF406E;color:#fff;font-size:16px;font-weight:700;padding:12px 16px;min-width:88px;cursor:pointer}
+.cp.done{background:#2F7A5B}
+.note{text-align:center;font-size:15px;color:#386380;margin:-10px 0 16px}
+.change{background:#fff;border:2px solid #FBC5D6}.change h2{color:#B8236B;font-size:23px}
+#chgText{width:100%;min-height:110px;border:2px solid #FBC5D6;border-radius:18px;padding:14px;font:inherit;font-size:18px;resize:vertical}
+#chgSend{display:block;margin:12px auto 0;border:0;border-radius:999px;padding:14px 32px;background:#D14175;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+#chgSend[disabled]{opacity:.5}
+#chgMsg{text-align:center;font-size:15px;font-weight:600;min-height:22px;margin:8px 0}
+#chgSent div{font-size:15px;background:#FEF1F5;border-radius:14px;padding:10px 14px;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#chgSent b{display:block;color:#B8236B}
+footer{text-align:center;font-size:14px;color:#7A5A60;margin-top:26px}
+@media (min-width:860px){
+ .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+ .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+ section{padding:28px 24px}
+}
+@media (max-width:370px){.tiles{grid-template-columns:1fr}.row .main{gap:8px}.row img{width:50px;height:50px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<header><h1>הקיצורים של חן</h1>
+<nav class="nav"><a href="#daily">כל יום</a><a href="#film">לצלם</a><a href="#send">לשלוח</a><a href="#biz">העסק</a></nav></header>
+<section class="pink" id="daily"><h2>כל יום</h2><div class="tiles" id="kidsGroup"><a class="tile" href="#" target="_blank" rel="noopener" id="kidsLink" style="display:none"><img src="art/kids.png" alt=""><b>לוח הילדים שלי</b><small>אירועים, מערכת ומיילים</small></a><a class="tile" href="dash.html"><img src="art/dash.png" alt=""><b>דאשבורד קלוד</b><small>הצצה מהנייד</small></a><a class="tile" href="claude.html"><img src="art/upload.png" alt=""><b>העלאת חומרים</b><small>סרטונים, תמונות, המלצות</small></a><a class="tile" href="games.html"><img src="art/games.png" alt=""><b>אישור משחקים</b><small>הצעות חדשות לתוכנית</small></a></div></section>
+<div class="cols">
+<div>
+<section class="mint" id="film"><h2>לצלם ולהקליט</h2><div class="rows"><div class="row"><a class="main" href="shoot.html"><img src="art/shoot.png" alt=""><span><b>טקסטים לצילום</b><small>דיבור למצלמה</small></span></a></div><div class="row"><a class="main" href="film-ideas.html"><img src="art/ideas.png" alt=""><span><b>רעיונות לצילום</b><small>פעילויות שאת מצלמת</small></span></a></div><div class="row"><a class="main" href="#" target="_blank" rel="noopener" id="studio" style="display:none"><img src="art/studio.png" alt=""><span><b>אולפן הקלטות</b><small>הקול שלך למשחקים</small></span></a></div></div></section>
+<section class="butter" id="biz"><h2>העסק והצוות</h2><div class="rows"><div class="row"><a class="main" href="http://talkwithkids.co.il/orders" target="_blank" rel="noopener"><img src="art/orders.png" alt=""><span><b>מערכת הזמנות</b><small>טוני</small></span></a></div><div class="row"><a class="main" href="https://crm.tapuzdelivery.co.il/Baldar/Login.aspx?ReturnUrl=%2fBaldar%2fNewDelivery.aspx" target="_blank" rel="noopener"><img src="art/van.png" alt=""><span><b>משלוחים</b><small>תפוז</small></span></a></div><div class="row"><a class="main" href="http://talkwithkids.co.il/account/programs" target="_blank" rel="noopener"><img src="art/courses.png" alt=""><span><b>אזור הקורסים</b><small>באתר שלי</small></span></a></div><div class="row"><a class="main" href="https://hen-kalimian.github.io/team-quicklinks-portal/" target="_blank" rel="noopener"><img src="art/team.png" alt=""><span><b>קיצורי צוות</b><small>הדף של הצוות שלי</small></span></a></div><div class="row"><a class="main" href="https://nextlevelclub.co.il/recordings" target="_blank" rel="noopener"><img src="art/recordings.png" alt=""><span><b>נקסט לבל</b><small>הקלטות המועדון</small></span></a></div></div></section>
+</div>
+<section class="blue" id="send"><h2>לשלוח</h2><p class="note">הכפתור הוורוד מעתיק את הקישור</p><h3>להורים</h3><div class="rows"><div class="row"><a class="main" href="https://www.talkwithkids.co.il/free-test" target="_blank" rel="noopener"><img src="art/test.png" alt=""><span><b>המבדק</b><small>ישר למבדק עצמו</small></span></a><button class="cp" type="button">העתקה</button></div><div class="row"><a class="main" href="https://www.talkwithkids.co.il/free-tutorial" target="_blank" rel="noopener"><img src="art/tutorial.png" alt=""><span><b>הדרכה חינמית</b><small>להורים</small></span></a><button class="cp" type="button">העתקה</button></div><div class="row"><a class="main" href="https://www.talkwithkids.co.il/letters1" target="_blank" rel="noopener"><img src="art/letters.png" alt=""><span><b>משחקי אותיות</b><small>הדף החדש</small></span></a><button class="cp" type="button">העתקה</button></div></div><h3>להכשרה</h3><div class="rows"><div class="row"><a class="main" href="https://hen-kalimian.github.io/writing-games/progress/" target="_blank" rel="noopener"><img src="art/progress.png" alt=""><span><b>מעקב התקדמות</b><small>חינם, לכולן</small></span></a><button class="cp" type="button">העתקה</button></div><div class="row"><a class="main" href="https://hen-kalimian.github.io/writing-games/checklist/" target="_blank" rel="noopener"><img src="art/checklist.png" alt=""><span><b>צ׳קליסט הכשרה</b><small>למשתתפות</small></span></a><button class="cp" type="button">העתקה</button></div><div class="row"><a class="main" href="https://hen-kalimian.github.io/writing-games/mapping/" target="_blank" rel="noopener"><img src="art/mapping.png" alt=""><span><b>כלי המיפוי</b><small>בתשלום, לא לשליחה</small></span></a><button class="cp" type="button">העתקה</button></div></div></section>
+</div>
+<section class="change" id="chgBox" style="display:none"><h2>לשנות משהו בדף</h2>
+<textarea id="chgText" maxlength="1000" aria-label="מה לשנות בדף" placeholder="כתבי כאן כל שינוי: להוסיף קישור, להזיז, להסיר, לשנות שם או עיצוב"></textarea>
+<button type="button" id="chgSend">לעדכן את הדף</button><p id="chgMsg" role="status"></p><div id="chgSent"></div></section>
+<footer>דף פרטי, לא מיועד לשיתוף</footer>
+</div>
+<script>
+document.querySelectorAll('.cp').forEach(function (b) {
+  b.addEventListener('click', async function () {
+    var u = b.parentNode.querySelector('a.main').href;
+    try { await navigator.clipboard.writeText(u); }
+    catch (e) { var t = document.createElement('textarea'); t.value = u; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (er) {} t.remove(); }
+    b.textContent = 'הועתק ✓'; b.classList.add('done');
+    setTimeout(function () { b.textContent = 'העתקה'; b.classList.remove('done'); }, 1400);
+  });
+});
+</script>
+<script type="module">
+import { getSecret, loadEnc } from './common.js';
+const k = getSecret();
+if (k) loadEnc(k, 'data.enc').then(d => { try { localStorage.setItem('wg-owner', '1'); } catch (e) {} if (d.links && d.links.studio) { const a = document.getElementById('studio'); a.href = d.links.studio; a.style.display = ''; }
+  if (d.links && d.links.kids) { document.getElementById('kidsLink').href = d.links.kids; document.getElementById('kidsLink').style.display = ''; }
+  if (d.kb) changeBox(d.kb); }).catch(() => {});
+
+// תיבה ישירה לשינויים בדף (13.12.26): הבקשה נשלחת לאותו שרת של לוח הילדים, שנבדק כל כמה דקות
+function changeBox(kb) {
+  const $ = id => document.getElementById(id), box = $('chgBox'), ta = $('chgText'), btn = $('chgSend'), msg = $('chgMsg');
+  box.style.display = '';
+  const pend = () => { try { return JSON.parse(localStorage.getItem('links-pending') || '[]'); } catch (e) { return []; } };
+  const unb = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function replies() {
+    try {
+      const r = await fetch('/kids-board/mail.enc?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return [];
+      const j = await r.json();
+      const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(kb.key), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: unb(j.salt), iterations: 600000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb(j.iv) }, key, unb(j.ct));
+      const t = await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+      return (JSON.parse(t).replies || []).filter(x => x.where === 'links');
+    } catch (e) { return []; }
+  }
+  async function show() {
+    const done = await replies(), texts = done.map(x => x.text);
+    const wait = pend().filter(p => !texts.includes(p.text) && Date.now() - p.at < 3 * 86400e3);
+    localStorage.setItem('links-pending', JSON.stringify(wait));
+    const list = $('chgSent'); list.textContent = '';
+    const add = (head, text) => { const d = document.createElement('div'), b = document.createElement('b'); b.textContent = head; d.append(b, document.createTextNode(text)); list.appendChild(d); };
+    wait.slice().reverse().forEach(p => add('התקבל, העדכון בדרך (בדרך כלל תוך 10 עד 15 דקות)', p.text));
+    done.slice(-3).reverse().forEach(x => add(x.done, 'ביקשת: ' + x.text));
+  }
+  btn.onclick = async () => {
+    const text = ta.value.trim(); if (!text) { msg.textContent = 'כתבי מה לשנות.'; return; }
+    btn.disabled = true; msg.textContent = 'שולחים...';
+    try {
+      const r = await (await fetch(kb.api, { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: kb.key, action: 'note', kids: 'links-page', text }) })).json();
+      if (!r.ok) throw new Error();
+      const p = pend(); p.push({ text, at: Date.now() }); localStorage.setItem('links-pending', JSON.stringify(p));
+      ta.value = ''; msg.textContent = 'נשלח. הדף יתעדכן לבד.'; show();
+    } catch (e) { msg.textContent = 'לא הצלחנו לשלוח. נסי שוב.'; }
+    btn.disabled = false;
+  };
+  show(); setInterval(() => { if (!document.hidden) show(); }, 60000);
+}
+</script>
+</body>
+</html>
