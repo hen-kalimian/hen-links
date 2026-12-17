@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>עבודה מהנייד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="הקיצורים">
+<meta name="theme-color" content="#fbfcfc">
+<style>
+  .wl{display:flex;flex-direction:column;gap:8px}
+  .wl button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #FBC5D6;background:#FDE1EA;color:#B8236B;font:600 15px 'Rubik',sans-serif;cursor:pointer;text-align:right}
+  .wl button:nth-child(3n+2){background:#E3F5EF;border-color:#BDE6D8;color:#1f6f5c}
+  .wl button:nth-child(3n){background:#E6F2FA;border-color:#C3DFF0;color:#2a5f83}
+  .wl small{font:400 12px 'Open Sans',sans-serif;color:#6b7780;white-space:nowrap}
+  .vw-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+  .vw-top h2{margin:0;font:700 16px 'Rubik',sans-serif;color:#B8236B}
+  .vw-sub{font-size:12px;color:#6b7780;margin-bottom:8px;text-align:center}
+  .note{margin-top:12px}
+  .note .c{text-align:center;margin-top:8px}
+  .tip{font-size:12.5px;line-height:1.6;color:#4a5560;background:#FDE1EA;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div id="wrap" style="max-width:900px">
+  <a class="back" href="index.html">חזרה לקיצורים</a>
+  <h1 class="page-title">עבודה מהנייד</h1>
+  <div class="page-sub" id="sub">טוענת...</div>
+  <div id="main"></div>
+</div>
+<script type="module">
+import { $, getSecret, needKey, loadEnc, send, setSt } from './common.js';
+const PAGES = [
+  ['main', 'דאשבורד קלוד הכללי'], ['content', 'לוח התוכן'], ['core-posts', 'כתיבת פוסטים'],
+  ['funnels', 'הפאנלים הפתוחים'], ['prep-sequence', 'המיילים להכנה לכיתה א׳'], ['review', 'מודעות חדשות לאישור'],
+  ['emails', 'המייל השבועי'], ['activities', 'תור הפעילויות השבועי'], ['approvals', 'כל האישורים'],
+];
+const k = getSecret(), main = $('main');
+if (!k) { needKey(main); throw 0; }
+const when = ts => ts ? new Date(ts).toLocaleString('he-IL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'עוד לא צולם';
+let idx = {};
+try { idx = await (await fetch('snap/index.json?t=' + Date.now(), { cache: 'no-store' })).json(); } catch (e) {}
+function list() {
+  $('sub').textContent = 'הדאשבורדים מהמחשב, מתעדכנים כל חצי שעה. לחיצה פותחת, ומתחת לכל דף אפשר לכתוב לי מה לעשות.';
+  main.innerHTML = '<div class="tip">הכפתורים בתוך הדפים לא לחיצים מהנייד. כדי לאשר, לתקן או לבקש משהו, כתבי לי בתיבה שמתחת לדף, ואני מבצעת במחשב תוך כמה דקות.</div><div class="wl">' +
+    PAGES.map(([id, name]) => `<button data-id="${id}"><span>${name}</span><small>${when(idx[id]?.ts)}</small></button>`).join('') + '</div>';
+  main.querySelectorAll('.wl button').forEach(b => b.onclick = () => { location.hash = 'k=' + k + '&p=' + b.dataset.id; });
+}
+async function view(id) {
+  const name = (PAGES.find(p => p[0] === id) || [, ''])[1];
+  $('sub').textContent = '';
+  main.innerHTML = `<div class="vw-top"><h2>${name}</h2><a class="back" href="#k=${k}">לכל הדאשבורדים</a></div><div class="vw-sub" id="vs">טוענת...</div><div id="fr"></div>` +
+    `<div class="box note"><h3>הערה לקלוד על הדף הזה</h3><div class="hint">למשל: "מאשרת את המודעה הראשונה", "לתקן במייל 3 את הכותרת", "סימנתי שביצעתי".</div><textarea id="nt" placeholder="מה לעשות?"></textarea><div class="c"><button class="btn" id="sb">שליחה לקלוד</button></div><p class="st" id="st"></p></div>`;
+  try {
+    const d = await loadEnc(k, 'snap/' + id + '.enc');
+    $('vs').textContent = 'תמונת מצב מ-' + when(d.ts);
+    const f = document.createElement('iframe'); f.className = 'frame';
+    f.setAttribute('sandbox', 'allow-popups allow-popups-to-escape-sandbox'); f.srcdoc = d.html; $('fr').appendChild(f);
+  } catch (e) { $('vs').textContent = 'הדף הזה עוד לא צולם. נסי שוב בעוד כמה דקות.'; }
+  $('sb').onclick = async () => {
+    const text = $('nt').value.trim(), st = $('st');
+    if (!text) { setSt(st, 'כתבי קודם מה לעשות', 'err'); return; }
+    $('sb').disabled = true; setSt(st, 'שולחת...', 'wait');
+    try { await send(k, { box: 'dash-note', ref: id, text: '[' + name + '] ' + text }); $('nt').value = ''; setSt(st, 'נקלט. אני מטפלת בזה במחשב, והדף יתעדכן כאן כשאסיים.', 'ok'); }
+    catch (e) { setSt(st, 'השליחה נכשלה, נסי שוב', 'err'); }
+    $('sb').disabled = false;
+  };
+}
+const route = () => { const p = (location.hash.match(/p=([\w-]+)/) || [])[1]; if (p) view(p); else list(); window.scrollTo(0, 0); };
+window.addEventListener('hashchange', route); route();
+</script>
+</body>
+</html>
