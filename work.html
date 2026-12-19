@@ -42,6 +42,7 @@ const PAGES = [
   ['funnels', 'הפאנלים הפתוחים'], ['prep-sequence', 'המיילים להכנה לכיתה א׳'], ['review', 'מודעות חדשות לאישור'],
   ['emails', 'המייל השבועי'], ['activities', 'תור הפעילויות השבועי'], ['approvals', 'כל האישורים'],
 ];
+const HINT = { def: 'למשל: "מאשרת את המודעה הראשונה", "לתקן במייל 3 את הכותרת", "סימנתי שביצעתי".', 'core-posts': 'אפשר לכתוב כאן פוסט ליבה חדש, גם רק רעיון או כמה שורות. אני מנסחת אותו בקול שלך ושומרת כטיוטה. הוא יופיע כאן אחרי כמה דקות, ואחרי "מאשרת פוסט ליבה" אני יוצרת ממנו את כל הפורמטים.', content: 'למשל: "מאשרת את MOM6 ואת MOM7", "להשלים את הכיתוב של MOM8". פוסט ליבה חדש כותבים בדף "כתיבת פוסטים".' };
 const k = getSecret(), main = $('main');
 if (!k) { needKey(main); throw 0; }
 const when = ts => ts ? new Date(ts).toLocaleString('he-IL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'עוד לא צולם';
@@ -57,7 +58,7 @@ async function view(id) {
   const name = (PAGES.find(p => p[0] === id) || [, ''])[1];
   $('sub').textContent = '';
   main.innerHTML = `<div class="vw-top"><h2>${name}</h2><a class="back" href="#k=${k}">לכל הדאשבורדים</a></div><div class="vw-sub" id="vs">טוענת...</div><div id="fr"></div>` +
-    `<div class="box note"><h3>הערה לקלוד על הדף הזה</h3><div class="hint">למשל: "מאשרת את המודעה הראשונה", "לתקן במייל 3 את הכותרת", "סימנתי שביצעתי".</div><textarea id="nt" placeholder="מה לעשות?"></textarea><div class="c"><button class="btn" id="sb">שליחה לקלוד</button></div><p class="st" id="st"></p></div>`;
+    `<div class="box note"><h3>הערה לקלוד על הדף הזה</h3><div class="hint">${HINT[id] || HINT.def}</div><textarea id="nt" placeholder="מה לעשות?"></textarea><div class="c"><button class="btn" id="sb">שליחה לקלוד</button></div><p class="st" id="st"></p></div>`;
   try {
     const d = await loadEnc(k, 'snap/' + id + '.enc');
     $('vs').textContent = 'תמונת מצב מ-' + when(d.ts);
