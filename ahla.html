@@ -15,16 +15,21 @@ textarea{width:100%;min-height:130px;border:2px solid #FBC5D6;border-radius:12px
 textarea:focus{outline:none;border-color:#EF406E}
 button{display:block;margin:14px auto 0;background:#D14175;color:#fff;border:0;border-radius:12px;padding:12px 34px;font:inherit;font-weight:700;cursor:pointer}
 button:disabled{opacity:.55}
+[hidden]{display:none!important}
+#yn{display:flex;gap:10px;justify-content:center;margin:0 0 16px}
+#yn button{margin:0;flex:1;padding:14px 8px}
+#yn .no{background:#fff;color:#B8236B;border:2px solid #D14175}
 #msg{text-align:center;min-height:26px;margin:10px 0 0;font-weight:700}
 </style>
 </head>
 <body>
 <main><div class="card">
-<h1>איך היית רוצה שאענה?</h1>
+<h1 id="h">איך היית רוצה שאענה?</h1>
 <div class="case" id="case"></div>
-<label for="t">כתבי לי מה לענות במצב כזה</label>
+<label for="t" id="l">כתבי לי מה לענות במצב כזה</label>
 <textarea id="t" maxlength="600"></textarea>
 <button id="b">לשלוח לקלוד</button>
+<div id="yn" hidden><button id="y">כן, לשמור</button><button id="no" class="no">לא לשמור</button></div>
 <div id="msg" role="status"></div>
 </div></main>
 <script>
@@ -34,13 +39,19 @@ let d = {}; try { d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(l
 const $ = i => document.getElementById(i);
 $('case').textContent = d.k ? (d.n ? d.n + '\n' : '') + (d.m || '') : 'הקישור לא מלא. פתחי אותו שוב מהמייל.';
 if (!d.k) $('b').disabled = true;
-$('b').onclick = async () => {
-  const t = $('t').value.trim(); if (!t) { $('msg').textContent = 'כתבי לי קודם מה לענות.'; return; }
-  $('b').disabled = true; $('msg').textContent = 'שולחת...';
+// תשובה קבועה: בוחרים כן או לא בלחיצה אחת. נוסח אחר בתיבה נשמר במקום הנוסח המקורי
+const fixed = !!d.k && /^fixed-/.test(d.c || ''), all = v => ['b', 'y', 'no'].forEach(i => { $(i).disabled = v; });
+if (fixed) { document.title = $('h').textContent = 'לשמור את התשובה הזו?'; $('case').textContent = (d.m || '').replace('{שם}', '(שם הלקוחה)') + ((d.m || '').length === 200 ? '...' : ''); $('l').textContent = 'רוצה נוסח אחר? כתבי אותו כאן לפני שאת לוחצת "כן, לשמור"'; $('t').style.minHeight = '90px'; $('case').after($('yn')); $('yn').after($('msg')); $('yn').hidden = false; $('b').hidden = true; }
+$('y').onclick = () => { const x = $('t').value.trim(); send(x ? 'כן, בנוסח הזה: ' + x : 'כן', 'נשמר ❤️ מהפעימה הבאה אענה כך לבד.'); };
+$('no').onclick = () => send('לא', 'בסדר, לא שמרתי ולא אענה כך לבד.');
+$('b').onclick = () => { const t = $('t').value.trim(); if (!t) { $('msg').textContent = 'כתבי לי קודם מה לענות.'; return; } send(t, 'קיבלתי, תודה ❤️ אפעל לפי זה מהפעימה הבאה.'); };
+const send = async (t, done) => {
+  all(true); $('msg').textContent = 'שולחת...';
   try {
     const r = await (await fetch(API, { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: d.k, action: 'note', kids: 'ahla', text: JSON.stringify({ c: d.c, n: d.n, m: String(d.m || '').slice(0, 160), t }) }) })).json();
-    if (!r.ok) throw 0; $('t').value = ''; $('msg').textContent = 'קיבלתי, תודה ❤️ אפעל לפי זה מהפעימה הבאה.';
-  } catch (e) { $('msg').textContent = 'השליחה לא הצליחה. נסי שוב.'; $('b').disabled = false; }
+    if (!r.ok) throw 0; $('t').value = ''; $('msg').textContent = done;
+    if (fixed) all(false); // אפשר לשנות את הדעת, והבחירה האחרונה קובעת
+  } catch (e) { $('msg').textContent = 'השליחה לא הצליחה. נסי שוב.'; all(false); }
 };
 </script>
 </body>
