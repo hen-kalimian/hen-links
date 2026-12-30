@@ -2,12 +2,14 @@
 const CLIENT_ID = '058da38e-a911-4b84-876e-e5efedfa9ae9', COL = 'HenInbox';
 const store = { get(k, d) { try { return localStorage.getItem(k) || d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
 export const $ = id => document.getElementById(id);
+// 30.12.26: דף ההעלאות של לני (אותו דומיין) דרס את המפתח השמור של חן, והדפים שלה לא נטענו. לוקחים רק מפתח שעובר בדיקה, ושומרים אותו במקום נפרד
+const good = async s => { if (!s) return false; const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))); return [...h.slice(0, 4)].map(x => x.toString(16).padStart(2, '0')).join('') === 'a6e0cff3'; };
+let KEY = ''; for (const s of [(location.hash.match(/k=([\w-]+)/) || [])[1], store.get('hen-k', ''), store.get('henlinks-k', '')]) if (await good(s)) { KEY = s; break; }
 export function getSecret() {
-  let s = (location.hash.match(/k=([\w-]+)/) || [])[1] || store.get('henlinks-k', '');
-  if (s) { store.set('henlinks-k', s); if (!location.hash) history.replaceState(null, '', location.pathname + location.search + '#k=' + s); carry(s); }
-  return s;
+  if (KEY) { store.set('hen-k', KEY); if (!location.hash.includes('k=' + KEY)) history.replaceState(null, '', location.pathname + location.search + (/k=[\w-]+/.test(location.hash) ? location.hash.replace(/k=[\w-]+/, 'k=' + KEY) : '#k=' + KEY)); carry(KEY); }
+  return KEY;
 }
-export function needKey(main) { main.innerHTML = '<div class="lock">הדף נפתח רק מהקישור האישי ששלחתי לך.</div>'; }
+export function needKey(main) { main.innerHTML = '<div class="lock">הדף נפתח רק מהקישור האישי שלך. פתחי אותו פעם אחת מהקישור ששלחתי, ומשם הוא יישמר.</div>'; }
 let wix = null;
 async function client() {
   if (wix) return wix;
