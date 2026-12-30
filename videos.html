@@ -51,6 +51,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #B
 .play i::after{content:"";border-style:solid;border-width:14px 0 14px 23px;border-color:transparent transparent transparent #fff;margin-left:6px}
 .play span{position:absolute;bottom:8px;left:8px;background:#3A2225;color:#fff;font:500 13px 'Rubik',sans-serif;border-radius:999px;padding:3px 10px;direction:ltr}
 .nt label{display:block;font:500 16px 'Rubik',sans-serif;margin-bottom:6px}
+.nt p{font-size:14.5px;line-height:1.5;margin-top:8px}
 .ch{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px}
 .nt .ch button{margin:0;background:#fff;color:#B8236B;border:1.5px solid #FBC5D6;padding:9px 14px;font-size:14.5px}
 .rq{background:#fff;border-radius:14px;padding:9px 12px;margin-top:10px;text-align:center;font-size:15px;line-height:1.5;color:#256B4E;border:1px solid #BFE6D3;overflow-wrap:anywhere}
@@ -106,13 +107,16 @@ function card(i, n) {
     b.appendChild(o); return w;
   };
   const a = el('a', 'go', 'צפייה'); a.href = view; a.target = '_blank'; a.rel = 'noopener'; b.appendChild(a);
-  const dl = el('a', '', 'הורדה'); dl.href = 'https://drive.google.com/uc?export=download&id=' + i.driveId; dl.target = '_blank'; dl.rel = 'noopener'; dl.onclick = () => { st.className = 'st'; st.textContent = 'אחרי שהסרטון נשמר אצלך, אפשר ללחוץ על מחיקה.'; }; b.appendChild(dl);
+  const dl = el('button', '', 'הורדה'), wd = el('div', 'nt'), dh = el('div', 'bt'); dl.type = 'button'; wd.hidden = true; dl.setAttribute('aria-expanded', 'false'); panels.push([dl, wd]);
+  for (const [t, u] of [['הורדה ישירה', 'https://drive.google.com/uc?export=download&id=' + i.driveId], ['דרך הדרייב', view]]) { const l = el('a', '', t); l.href = u; l.target = '_blank'; l.rel = 'noopener'; dh.appendChild(l); }
+  wd.append(dh, el('p', '', 'אם ההורדה הישירה לא נפתחת, בחרי "דרך הדרייב" ושם לחצי על סמל ההורדה. אחרי שהסרטון נשמר אצלך, אפשר ללחוץ כאן על מחיקה.'));
+  dl.onclick = () => { const open = wd.hidden; panels.forEach(([x, y]) => { y.hidden = true; x.setAttribute('aria-expanded', 'false'); }); wd.hidden = !open; dl.setAttribute('aria-expanded', String(open)); }; b.appendChild(dl);
   const w1 = panel('מה לעשות איתו', 'מה לעשות עם הסרטון?', 'למשל: לתזמן ליום שלישי בערב', 'מה לעשות:', [['לממומן', 'להעלות לממומן'], ['לתזמן', 'לתזמן אותו לפרסום'], ['פוסט ופורמטים', 'להעלות כפוסט וליצור לו פורמטים'], ['למחשב', 'להוריד למחשב שלי']]);
   const w2 = panel('תיקונים', 'מה לתקן בסרטון?', 'למשל: בשנייה 12 להחליש את המוזיקה', 'תיקון:');
   const x = el('button', 'del', 'מחיקה'); x.type = 'button'; let sure = 0;
   x.onclick = async () => { if (!sure) { x.textContent = 'לחיצה נוספת למחיקה'; sure = setTimeout(() => { sure = 0; if (!x.disabled) x.textContent = 'מחיקה'; }, 5000); return; }
     x.disabled = true; try { await go('video-del:', 'מחיקה'); sent[i.id] = { del: 1, at: Date.now() }; keep(); render(); } catch (e) { bad('המחיקה לא נשלחה. נסי שוב.'); x.disabled = false; x.textContent = 'מחיקה'; } };
-  b.appendChild(x); c.append(b, w1, w2, st); return c;
+  b.appendChild(x); c.append(b, wd, w1, w2, st); return c;
 }
 function render() {
   for (const x in sent) if (Date.now() - sent[x].at > 3 * 864e5 || !d.items.some(i => i.id === x)) delete sent[x]; keep();
