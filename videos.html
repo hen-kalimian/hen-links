@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>סרטונים ערוכים של קלוד</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#FFFAF9">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
+body{font-family:'Open Sans',sans-serif;color:#3A2225;background:#FFFAF9;padding:0 14px 40px}
+#wrap{max-width:640px;margin:0 auto}
+a.back{display:block;width:max-content;margin:16px auto 0;font:500 15px 'Rubik',sans-serif;text-decoration:none;color:#3A2225;background:#fff;border:1px solid #FBC5D6;border-radius:999px;padding:8px 16px}
+h1{font:700 31px 'Rubik',sans-serif;color:#D14175;text-align:center;margin-top:14px}
+.sub{text-align:center;font-size:14px;color:#6E5A62;margin:3px 0 6px;line-height:1.5}
+.day{border-radius:22px;padding:12px;margin-top:14px;background:#FDE1EA}
+.day.c1{background:#E3F5EC}.day.c2{background:#E6F2FB}.day.late{background:#FDE1EA;border:2px solid #EF406E}
+.day h2{font:700 19px 'Rubik',sans-serif;text-align:center;margin-bottom:8px}
+.t{background:#fff;border-radius:16px;padding:11px 12px;margin-top:8px}
+.t .hd{display:flex;gap:10px;align-items:baseline}
+.t time{font:700 16px 'Rubik',sans-serif;color:#B8236B;flex:none;min-width:46px}
+.t b{font:500 17px/1.35 'Rubik',sans-serif;overflow-wrap:anywhere;min-width:0}
+.t p{font-size:15px;line-height:1.5;color:#4A3A40;margin-top:5px;overflow-wrap:anywhere}
+.t p a{color:#B8236B}
+.t .m{font-size:13px;color:#6E5A62;margin-top:4px}
+.u{display:inline-block;background:#D14175;color:#fff;font:500 12.5px 'Rubik',sans-serif;border-radius:999px;padding:2px 10px;margin-inline-end:6px}
+.bt{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:10px}
+.bt button,.bt a{font:500 15px 'Rubik',sans-serif;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;border:1.5px solid #FBC5D6;background:#fff;color:#B8236B}
+.bt .go{background:#D14175;border-color:#D14175;color:#fff}
+.bt .ok{border-color:#8FD3B6;color:#256B4E;background:#F0F9F5}
+.nt{margin-top:9px;text-align:center}
+.nt textarea{width:100%;min-height:80px;border:1.5px solid #FBC5D6;border-radius:14px;padding:11px;font:16px 'Open Sans',sans-serif;resize:vertical}
+.nt button{margin-top:6px;font:500 15px 'Rubik',sans-serif;border:0;border-radius:999px;background:#D14175;color:#fff;padding:11px 26px;min-height:44px;cursor:pointer}
+.st{font-size:14.5px;font-weight:600;text-align:center;margin-top:7px;color:#256B4E}.st:empty{display:none}.st.err{color:#B3261E}
+.t.gone b{text-decoration:line-through;color:#6E5A62}
+button:disabled{opacity:.5}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #B8236B;outline-offset:2px}
+.empty{text-align:center;font-size:17px;margin-top:30px;line-height:1.6}
+.v{background:#fff;border:1.5px solid #FBC5D6;border-radius:22px;padding:14px;margin-top:16px}
+.v.c1{background:#F3FAF6;border-color:#BFE6D3}.v.c2{background:#F2F8FD;border-color:#C5DFF3}.v.c0{background:#FFF3F7}
+.v h2{font:700 20px/1.35 'Rubik',sans-serif;text-align:center;overflow-wrap:anywhere}
+.ver{text-align:center;font:500 15px/1.5 'Rubik',sans-serif;color:#B8236B;margin-top:4px}
+.v>p{text-align:center;font-size:15px;line-height:1.55;margin-top:5px;overflow-wrap:anywhere}
+.play{display:block;position:relative;width:min(230px,72%);margin:12px auto 0;border-radius:18px;overflow:hidden;background:#FDE1EA;min-height:120px}
+.play.wide{width:100%}
+.play img{display:block;width:100%;height:auto;max-height:400px;object-fit:cover}
+.play i{position:absolute;inset:0;margin:auto;width:70px;height:70px;border-radius:50%;background:#D14175;display:grid;place-items:center}
+.play i::after{content:"";border-style:solid;border-width:14px 0 14px 23px;border-color:transparent transparent transparent #fff;margin-left:6px}
+.play span{position:absolute;bottom:8px;left:8px;background:#3A2225;color:#fff;font:500 13px 'Rubik',sans-serif;border-radius:999px;padding:3px 10px;direction:ltr}
+.nt label{display:block;font:500 16px 'Rubik',sans-serif;margin-bottom:6px}
+.ch{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px}
+.nt .ch button{margin:0;background:#fff;color:#B8236B;border:1.5px solid #FBC5D6;padding:9px 14px;font-size:14.5px}
+.rq{background:#fff;border-radius:14px;padding:9px 12px;margin-top:10px;text-align:center;font-size:15px;line-height:1.5;color:#256B4E;border:1px solid #BFE6D3;overflow-wrap:anywhere}
+.bt .del{color:#8A4B4B;border-color:#E3CFCF}
+.old{margin-top:26px}.old h2{font:700 18px 'Rubik',sans-serif;text-align:center}.old p{font-size:14.5px;line-height:1.5;text-align:center;margin-top:7px;color:#4A3A40}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <a class="back" href="index.html">חזרה לקיצורים</a>
+  <h1>סרטונים ערוכים של קלוד</h1>
+  <div class="sub" id="sub"></div>
+  <div id="main"><div class="empty">טוענת...</div></div>
+</div>
+<script type="module">
+import { $, getSecret, needKey, loadEnc, send } from './common.js';
+const k = getSecret(), main = $('main');
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+if (!k) { needKey(main); throw 0; }
+let sent = {}; try { sent = JSON.parse(localStorage.getItem('videos-sent') || '{}'); } catch (e) {}
+const keep = () => { try { localStorage.setItem('videos-sent', JSON.stringify(sent)); } catch (e) {} };
+const hm = t => new Date(t).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }), dm = t => { const x = new Date(t); return x.getDate() + '.' + (x.getMonth() + 1); };
+const when = t => { const x = new Date(t), n = new Date(), y = new Date(n.getFullYear(), n.getMonth(), n.getDate() - 1);
+  const p = x.toDateString() === n.toDateString() ? 'היום, ' : x.toDateString() === y.toDateString() ? 'אתמול, ' : '';
+  return p + (x.getDay() === 6 ? 'שבת' : 'יום ' + ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי'][x.getDay()]) + ' ' + dm(t) + ' בשעה ' + hm(t); };
+const len = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+let d;
+function card(i, n) {
+  const c = el('article', 'v c' + n % 3); c.dataset.id = i.id;
+  c.append(el('h2', '', i.title), el('div', 'ver', 'גרסה ' + i.n + ', נוצרה ' + when(i.at)));
+  if (i.summary) c.appendChild(el('p', '', i.summary));
+  const view = 'https://drive.google.com/file/d/' + i.driveId + '/view';
+  const p = el('a', 'play'); p.href = view; p.target = '_blank'; p.rel = 'noopener'; p.setAttribute('aria-label', 'צפייה בסרטון ' + i.title);
+  if (i.poster) { const m = el('img'); m.alt = ''; m.onload = () => { if (m.naturalWidth > m.naturalHeight) p.classList.add('wide'); }; m.src = i.poster; p.appendChild(m); }
+  p.append(el('i'), el('span', '', len(i.sec))); c.appendChild(p);
+  const rq = el('div', 'rq'), s = sent[i.id], r = i.req;
+  if (s && (!r || Date.parse(r.at) < s.at - 60000) && Date.parse(i.at) < s.at) rq.textContent = 'הבקשה נשלחה ב-' + dm(s.at) + ' בשעה ' + hm(s.at) + ': "' + s.text + '". היא נקלטת תוך כמה דקות כשהמחשב דולק.';
+  else if (r && !r.done) rq.textContent = 'קיבלתי ב-' + dm(r.at) + ' בשעה ' + hm(r.at) + ': "' + r.text + '". ' + (i.status || 'אני עובדת על זה.');
+  else if (r) rq.textContent = 'הגרסה הזו נוצרה אחרי הבקשה שלך מ-' + dm(r.at) + ' בשעה ' + hm(r.at) + ': "' + r.text + '"';
+  if (rq.textContent) c.appendChild(rq);
+  const b = el('div', 'bt'), st = el('p', 'st'); st.setAttribute('role', 'status');
+  const bad = t => { st.className = 'st err'; st.textContent = t; };
+  const go = async (ref, text) => { st.className = 'st'; st.textContent = 'שולחת...'; await send(k, { box: 'dash-note', ref: ref + i.id, text: text + ' (נשלח ' + new Date().toLocaleString('he-IL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ')' }); };
+  const panels = [];
+  const panel = (name, label, ph, pre, chips) => {
+    const o = el('button', '', name), w = el('div', 'nt'), ta = el('textarea'), sb = el('button', '', 'שליחה לקלוד'); o.type = sb.type = 'button'; w.hidden = true; o.setAttribute('aria-expanded', 'false');
+    const lb = el('label', '', label); ta.id = lb.htmlFor = pre.slice(0, 2) + i.id; ta.placeholder = ph; w.appendChild(lb);
+    if (chips) { const h = el('div', 'ch'); chips.forEach(x => { const q = el('button', '', x[0]); q.type = 'button'; q.onclick = () => { ta.value = x[1]; ta.focus(); }; h.appendChild(q); }); w.appendChild(h); }
+    w.append(ta, sb); panels.push([o, w]);
+    o.onclick = () => { const open = w.hidden; panels.forEach(([x, y]) => { y.hidden = true; x.setAttribute('aria-expanded', 'false'); }); w.hidden = !open; o.setAttribute('aria-expanded', String(open)); };
+    sb.onclick = async () => { const v = ta.value.trim(); if (!v) return bad('כתבי קודם מה לעשות.'); sb.disabled = true;
+      try { await go('video:', pre + ' ' + v); sent[i.id] = { text: pre + ' ' + v, at: Date.now() }; keep(); ta.value = ''; render(); } catch (e) { bad('השליחה נכשלה. נסי שוב.'); sb.disabled = false; } };
+    b.appendChild(o); return w;
+  };
+  const a = el('a', 'go', 'צפייה'); a.href = view; a.target = '_blank'; a.rel = 'noopener'; b.appendChild(a);
+  const dl = el('a', '', 'הורדה'); dl.href = 'https://drive.google.com/uc?export=download&id=' + i.driveId; dl.target = '_blank'; dl.rel = 'noopener'; dl.onclick = () => { st.className = 'st'; st.textContent = 'אחרי שהסרטון נשמר אצלך, אפשר ללחוץ על מחיקה.'; }; b.appendChild(dl);
+  const w1 = panel('מה לעשות איתו', 'מה לעשות עם הסרטון?', 'למשל: לתזמן ליום שלישי בערב', 'מה לעשות:', [['לממומן', 'להעלות לממומן'], ['לתזמן', 'לתזמן אותו לפרסום'], ['פוסט ופורמטים', 'להעלות כפוסט וליצור לו פורמטים'], ['למחשב', 'להוריד למחשב שלי']]);
+  const w2 = panel('תיקונים', 'מה לתקן בסרטון?', 'למשל: בשנייה 12 להחליש את המוזיקה', 'תיקון:');
+  const x = el('button', 'del', 'מחיקה'); x.type = 'button'; let sure = 0;
+  x.onclick = async () => { if (!sure) { x.textContent = 'לחיצה נוספת למחיקה'; sure = setTimeout(() => { sure = 0; if (!x.disabled) x.textContent = 'מחיקה'; }, 5000); return; }
+    x.disabled = true; try { await go('video-del:', 'מחיקה'); sent[i.id] = { del: 1, at: Date.now() }; keep(); render(); } catch (e) { bad('המחיקה לא נשלחה. נסי שוב.'); x.disabled = false; x.textContent = 'מחיקה'; } };
+  b.appendChild(x); c.append(b, w1, w2, st); return c;
+}
+function render() {
+  for (const x in sent) if (Date.now() - sent[x].at > 3 * 864e5 || !d.items.some(i => i.id === x)) delete sent[x]; keep();
+  const L = d.items.filter(i => !sent[i.id]?.del).sort((a, b) => b.at.localeCompare(a.at)); main.textContent = '';
+  $('sub').textContent = (L.length === 1 ? 'סרטון אחד מחכה לך' : L.length + ' סרטונים מחכים לך') + ', החדש ביותר למעלה.';
+  if (!L.length) { $('sub').textContent = ''; main.appendChild(el('div', 'empty', 'אין כרגע סרטונים שמחכים לך.')); }
+  L.forEach((i, n) => main.appendChild(card(i, n)));
+  if (d.history?.length) { const o = el('section', 'old'); o.appendChild(el('h2', '', 'סרטונים שטופלו')); d.history.forEach(h => o.appendChild(el('p', '', h.title + ': ' + h.note + ' (' + dm(h.at) + ')'))); main.appendChild(o); }
+}
+try { d = await loadEnc(k, 'videos.enc'); render(); } catch (e) { main.textContent = ''; main.appendChild(el('div', 'empty', 'הרשימה לא נטענה. נסי שוב בעוד כמה דקות.')); }
+// מתרענן לבד, אבל לא באמצע כתיבה
+const again = async () => { if (document.hidden || [...document.querySelectorAll('.nt')].some(x => !x.hidden)) return; try { const n = await loadEnc(k, 'videos.enc'); if (!d || n.ts !== d.ts) { d = n; render(); } } catch (e) {} };
+setInterval(again, 60000); document.addEventListener('visibilitychange', again);
+</script>
+</body>
+</html>
