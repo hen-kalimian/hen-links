@@ -31,6 +31,7 @@
 <body>
 <div id="wrap" style="max-width:900px">
   <a class="back" href="index.html">חזרה לקיצורים</a>
+  <a class="back" href="tasks.html" style="margin-top:8px">למשימות לפי תאריך</a>
   <h1 class="page-title">עבודה מהנייד</h1>
   <div class="page-sub" id="sub">טוענת...</div>
   <div id="main"></div>
@@ -40,7 +41,7 @@ import { $, getSecret, needKey, loadEnc, send, setSt } from './common.js';
 const PAGES = [
   ['main', 'דאשבורד קלוד הכללי'], ['content', 'לוח התוכן'], ['core-posts', 'כתיבת פוסטים'],
   ['funnels', 'הפאנלים הפתוחים'], ['prep-sequence', 'המיילים להכנה לכיתה א׳'], ['review', 'מודעות חדשות לאישור'],
-  ['emails', 'המייל השבועי'], ['activities', 'תור הפעילויות השבועי'], ['approvals', 'כל האישורים'],
+  ['emails', 'המייל השבועי'], ['activities', 'תור הפעילויות השבועי'], ['approvals', 'כל האישורים'], ['club-plan', 'מועדון האימהות: הודעות וחבילות'], ['cardcom-cases', 'מקרים בקארדקום'],
 ];
 const HINT = { def: 'למשל: "מאשרת את המודעה הראשונה", "לתקן במייל 3 את הכותרת", "סימנתי שביצעתי".', 'core-posts': 'אפשר לכתוב כאן פוסט ליבה חדש, גם רק רעיון או כמה שורות. אני מנסחת אותו בקול שלך ושומרת כטיוטה. הוא יופיע כאן אחרי כמה דקות, ואחרי "מאשרת פוסט ליבה" אני יוצרת ממנו את כל הפורמטים.', content: 'למשל: "מאשרת את MOM6 ואת MOM7", "להשלים את הכיתוב של MOM8". פוסט ליבה חדש כותבים בדף "כתיבת פוסטים".' };
 const k = getSecret(), main = $('main');
