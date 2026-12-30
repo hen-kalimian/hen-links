@@ -95,12 +95,35 @@ h3{font-size:16px;font-weight:500;margin:14px 0 8px}
 #chgSend{font-size:16px;font-weight:500;padding:11px 26px}
 footer{font-size:13px;margin-top:18px}
 @media (min-width:860px){.tiles{gap:12px}.cols{gap:18px}section{padding:20px 18px}}
+/* סרגל החיפוש (30.12.26) */
+#find{position:relative;max-width:640px;margin:14px auto 4px}
+#q{width:100%;height:54px;border:2px solid #FBC5D6;border-radius:999px;background:#fff;padding:0 24px 0 52px;font:500 17px 'Rubik',sans-serif;color:#3A2225;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:#8A6A72}#q::-webkit-search-cancel-button{display:none}#q:focus{outline:3px solid #F7A9C1;outline-offset:1px}
+#qx{position:absolute;left:7px;top:7px;width:40px;height:40px;border:0;border-radius:50%;background:#FDE1EA;color:#B8236B;font-size:22px;line-height:1;cursor:pointer}
+.searching>.nav,.searching>section,.searching>.cols,.searching>footer,.searching header .nav{display:none}
+#res .msg{text-align:center;font-size:16px;margin:18px 0}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid #FBC5D6;background:#fff;color:#3A2225;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:500;cursor:pointer}.chips .on{background:#D14175;border-color:#D14175;color:#fff}
+.rc{background:#fff;border:1px solid #FBDCE6;border-radius:20px;padding:13px 14px;margin-top:10px}.rc.fam{background:#FEF0F4;border:2px solid #FBC5D6}
+.rh{display:flex;gap:12px;align-items:center}.rh>img{width:60px;height:60px;border-radius:12px;object-fit:cover;flex:none}.rt{min-width:0}
+.kd{display:inline-block;font:500 12.5px 'Rubik',sans-serif;color:#B8236B;background:#FDE1EA;border-radius:999px;padding:2px 10px}
+.rc h3{font-size:17.5px;font-weight:700;color:#3A2225;text-align:right;margin:4px 0 0;line-height:1.3;overflow-wrap:anywhere}.rc p{font-size:13.5px;color:#6E5A62;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+.lg{margin-top:9px}.lg h4{font:500 13.5px 'Rubik',sans-serif;color:#386380;margin-bottom:4px}
+.lk{display:flex;gap:6px;margin-top:5px}.lk .open{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border:1px solid #CFE3F1;border-radius:14px;background:#F0F7FC;color:#24506E;text-decoration:none;font:500 15px/1.3 'Rubik',sans-serif;padding:7px 12px;overflow-wrap:anywhere;cursor:pointer}
+.lk .c{flex:none;min-width:76px;min-height:44px;border:1px solid #FBC5D6;border-radius:14px;background:#fff;color:#B8236B;font-size:13.5px;font-weight:500;cursor:pointer}.lk .done{background:#2F7A5B;border-color:#2F7A5B;color:#fff}
+.lk.page .open,.lk.product .open{background:#FDE1EA;border-color:#FBC5D6;color:#9C1C59}.lk.canva .open,.lk.club .open{background:#F0F9F5;border-color:#C6E6D7;color:#1F5F45}.lk.vimeo .open,.lk.video .open{background:#FEFAEB;border-color:#EFE0AE;color:#6B4C14}
+.more,.next{display:block;margin:8px auto 0;border:0;background:none;color:#B8236B;font-size:15px;font-weight:500;text-decoration:underline;min-height:44px;padding:0 18px;cursor:pointer}.next{background:#FDE1EA;border-radius:999px;text-decoration:none;margin-top:14px;padding:0 24px}
+.pics{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.pics a{flex:none}.pics img{width:92px;height:92px;object-fit:cover;border-radius:12px;border:1px solid #FBDCE6;display:block}
+.live{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:20px 0 4px;font-size:15px}.live b{width:100%;text-align:center;font-weight:500}.live a{border:1px solid #FBC5D6;border-radius:999px;background:#fff;color:#B8236B;text-decoration:none;font:500 15px 'Rubik',sans-serif;padding:11px 18px}
+@media (min-width:860px){.lg .lk{max-width:none}}
 </style>
 </head>
 <body>
 <div id="wrap">
 <header><h1>הקיצורים של חן</h1>
+<form id="find" role="search" style="display:none"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="מה לחפש? הרצאה, קובץ, עיצוב, דף..." aria-label="חיפוש בכל הקיצורים, התוכניות, המועדון, קנבה, וימאו והדרייב"><button type="button" id="qx" aria-label="ניקוי החיפוש" style="display:none">×</button></form>
 <nav class="nav"><a href="#daily">כל יום</a><a href="#film">לצלם</a><a href="#send">לשלוח</a><a href="#biz">העסק</a></nav></header>
+<div id="res" aria-live="polite"></div>
 <section class="pink" id="daily"><h2>כל יום</h2><div class="tiles" id="kidsGroup"><a class="tile" href="tasks.html"><img src="art/checklist.png" alt=""><b>המשימות שלי</b><small>לפי תאריך ושעה</small></a><a class="tile" href="videos.html"><img src="art/recordings.png" alt=""><b>סרטונים ערוכים של קלוד</b><small>צפייה, תיקונים והורדה</small></a><a class="tile" href="work.html"><img src="art/dash.png" alt=""><b>עבודה מהנייד</b><small>כל הדאשבורדים והערות לקלוד</small></a><a class="tile" href="week.html"><img src="art/week.png" alt=""><b>השבוע שלי</b><small>הלו״ז ממוצ״ש</small></a><a class="tile" href="#" target="_blank" rel="noopener" id="kidsLink" style="display:none"><img src="art/kids.png" alt=""><b>לוח הילדים שלי</b><small>אירועים, מערכת ומיילים</small></a><a class="tile" href="claude.html"><img src="art/upload.png" alt=""><b>העלאת חומרים</b><small>סרטונים, תמונות, המלצות</small></a><a class="tile" href="https://hen-kalimian.github.io/hen-pdf-scanner/" target="_blank" rel="noopener"><img src="art/scan.png" alt=""><b>סורק</b><small>מצלמים ומקבלים PDF</small></a><a class="tile" href="games.html"><img src="art/games.png" alt=""><b>אישור משחקים</b><small>הצעות חדשות לתוכנית</small></a></div></section>
 <div class="cols">
 <div>
@@ -172,5 +195,6 @@ function changeBox(kb) {
   show(); setInterval(() => { if (!document.hidden) show(); }, 60000);
 }
 </script>
+<script type="module" src="search.js?v=1"></script>
 </body>
 </html>
