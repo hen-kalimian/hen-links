@@ -44,7 +44,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #B
 <body>
 <div id="wrap">
   <a class="back" href="index.html">חזרה לקיצורים</a>
-  <h1>המשימות שלי</h1>
+  <h1 id="h">המשימות שלי</h1>
   <div class="sub" id="sub"></div>
   <div id="main"><div class="empty">טוענת...</div></div>
 </div>
@@ -52,6 +52,8 @@ a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #B
 import { $, getSecret, needKey, loadEnc, send } from './common.js';
 const k = getSecret(), main = $('main');
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+// tasks.html?chats = רק "קלוד בעבודה", מהכפתור בקיצורים (31.12.26)
+const only = new URLSearchParams(location.search).has('chats'); if (only) { $('h').textContent = document.title = 'קלוד בעבודה'; }
 const note = t => { main.textContent = ''; main.appendChild(el('div', 'empty', t)); };
 if (!k) { needKey(main); throw 0; }
 let d; try { d = await loadEnc(k, 'tasks.enc'); } catch (e) { note('הרשימה לא נטענה. נסי שוב בעוד כמה דקות.'); throw 0; }
@@ -64,7 +66,7 @@ const iso = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0
 const now = new Date(), today = iso(now), tom = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
 const dm = s => +s.slice(8, 10) + '.' + +s.slice(5, 7);
 const count = () => { const n = d.items.filter(i => sent[i.key]?.what !== 'done').length; $('sub').textContent = n + ' משימות פתוחות, עודכן ' + new Date(d.ts).toLocaleString('he-IL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) + '. השעות הן הצעה סביב היומן שלך.'; };
-count();
+if (only) $('sub').textContent = 'צ׳אטים שמחכים לתשובה שלך או שנעצרו באמצע. עודכן ' + new Date(d.ts).toLocaleString('he-IL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) + '.'; else count();
 function withLinks(p, text) { text.split(/(https?:\/\/[^\s]+)/).forEach(s => { if (/^https?:/.test(s)) { const a = el('a', '', 'לפתיחה'); a.href = s; a.target = '_blank'; a.rel = 'noopener'; p.appendChild(a); } else p.appendChild(document.createTextNode(s)); }); }
 function card(i) {
   const c = el('article', 't'), h = el('div', 'hd'); h.append(el('time', '', i.late ? dm(i.due) : i.due.slice(11, 16)), el('b', '', i.title)); c.appendChild(h);
@@ -92,10 +94,11 @@ function card(i) {
 }
 main.textContent = '';
 // קלוד בעבודה: צ'אטים שמחכים לתשובה או נעצרו (31.12.26)
-if (d.chats?.length) { const s = el('section', 'day'); s.id = 'chats'; s.appendChild(el('h2', '', 'קלוד בעבודה: ' + d.chats.length + ' צ׳אטים מחכים לך'));
+if (d.chats?.length) { const s = el('section', 'day'); s.id = 'chats'; s.appendChild(el('h2', '', (only ? '' : 'קלוד בעבודה: ') + d.chats.length + ' צ׳אטים מחכים לך'));
   d.chats.forEach(v => { const c = el('article', 't'); c.appendChild(el('b', '', v.title)); c.appendChild(el('p', '', v.why)); c.appendChild(el('div', 'm', (v.state === 'stopped' ? 'נעצר באמצע, ' : 'מחכה לתשובה, ') + new Date(v.at).toLocaleString('he-IL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })));
     const b = el('div', 'bt'); if (v.link) { const a = el('a', 'go', 'פתיחת הצ׳אט'); a.href = v.link; a.target = '_blank'; a.rel = 'noopener'; b.appendChild(a); } else b.appendChild(el('div', 'm', 'אפשר לענות מהדאשבורד במחשב')); c.appendChild(b); s.appendChild(c); }); main.appendChild(s); }
-if (!d.items.length && !d.chats?.length) note('אין משימות פתוחות.');
+if (only) { if (!d.chats?.length) note('אין כרגע צ׳אטים שמחכים לך.'); const w = el('div', 'bt'), a = el('a', '', 'למשימות שלי'); a.href = 'tasks.html#k=' + k; w.appendChild(a); main.appendChild(w); d.items = []; }
+else if (!d.items.length && !d.chats?.length) note('אין משימות פתוחות.');
 const groups = []; for (const i of d.items) { i.late = i.due.slice(0, 10) < today; const g = i.late ? 'late' : i.due.slice(0, 10); let x = groups.find(y => y.g === g); if (!x) groups.push(x = { g, L: [] }); x.L.push(i); }
 groups.forEach((x, n) => { const s = el('section', 'day ' + (x.g === 'late' ? 'late' : 'c' + n % 3)); const w = new Date(x.g + 'T12:00');
   s.appendChild(el('h2', '', x.g === 'late' ? 'נשאר מהימים הקודמים' : (x.g === today ? 'היום, ' : x.g === tom ? 'מחר, ' : '') + (w.getDay() === 6 ? 'שבת' : 'יום ' + DAYS[w.getDay()]) + ' ' + dm(x.g))); x.L.forEach(i => s.appendChild(card(i))); main.appendChild(s); });
