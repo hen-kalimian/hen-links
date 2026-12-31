@@ -91,7 +91,11 @@ function card(i) {
   c.append(b, n, st); mark(); return c;
 }
 main.textContent = '';
-if (!d.items.length) note('אין משימות פתוחות.');
+// קלוד בעבודה: צ'אטים שמחכים לתשובה או נעצרו (31.12.26)
+if (d.chats?.length) { const s = el('section', 'day'); s.id = 'chats'; s.appendChild(el('h2', '', 'קלוד בעבודה: ' + d.chats.length + ' צ׳אטים מחכים לך'));
+  d.chats.forEach(v => { const c = el('article', 't'); c.appendChild(el('b', '', v.title)); c.appendChild(el('p', '', v.why)); c.appendChild(el('div', 'm', (v.state === 'stopped' ? 'נעצר באמצע, ' : 'מחכה לתשובה, ') + new Date(v.at).toLocaleString('he-IL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })));
+    const b = el('div', 'bt'); if (v.link) { const a = el('a', 'go', 'פתיחת הצ׳אט'); a.href = v.link; a.target = '_blank'; a.rel = 'noopener'; b.appendChild(a); } else b.appendChild(el('div', 'm', 'אפשר לענות מהדאשבורד במחשב')); c.appendChild(b); s.appendChild(c); }); main.appendChild(s); }
+if (!d.items.length && !d.chats?.length) note('אין משימות פתוחות.');
 const groups = []; for (const i of d.items) { i.late = i.due.slice(0, 10) < today; const g = i.late ? 'late' : i.due.slice(0, 10); let x = groups.find(y => y.g === g); if (!x) groups.push(x = { g, L: [] }); x.L.push(i); }
 groups.forEach((x, n) => { const s = el('section', 'day ' + (x.g === 'late' ? 'late' : 'c' + n % 3)); const w = new Date(x.g + 'T12:00');
   s.appendChild(el('h2', '', x.g === 'late' ? 'נשאר מהימים הקודמים' : (x.g === today ? 'היום, ' : x.g === tom ? 'מחר, ' : '') + (w.getDay() === 6 ? 'שבת' : 'יום ' + DAYS[w.getDay()]) + ' ' + dm(x.g))); x.L.forEach(i => s.appendChild(card(i))); main.appendChild(s); });
