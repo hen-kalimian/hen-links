@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>לוח העלאת תוכן</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#FFFAF9">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
+body{font-family:'Open Sans',sans-serif;color:#3A2225;background:#FFFAF9;padding:0 12px 40px}
+button,a{font-family:'Rubik',sans-serif}
+#wrap{max-width:1040px;margin:0 auto}
+a.back{display:block;width:max-content;margin:16px auto 0;font-weight:500;font-size:15px;text-decoration:none;color:#3A2225;background:#fff;border:1px solid #FBC5D6;border-radius:999px;padding:8px 16px}
+h1{font:700 30px 'Rubik',sans-serif;color:#D14175;text-align:center;margin-top:12px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.links a{font-weight:500;font-size:15.5px;text-decoration:none;color:#3A2225;border-radius:999px;padding:11px 18px;min-height:44px;background:#E3F5EC}
+.links a:first-child{background:#FBC5D6}.links a:nth-child(3){background:#E6F2FB}
+.nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 8px}
+.nav b{font:700 21px 'Rubik',sans-serif;min-width:150px;text-align:center}
+.nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid #FBC5D6;background:#fff;color:#B8236B;font-size:24px;line-height:1;cursor:pointer}
+.nav button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:#FDE1EA;border-radius:20px;padding:8px}
+.cal i{font:500 13px 'Rubik',sans-serif;text-align:center;padding:2px 0 4px}
+.d{background:#fff;border-radius:10px;min-height:84px;padding:3px;min-width:0;border:2px solid #fff}
+.d.out{background:transparent;border-color:transparent}
+.d.today{border-color:#EF406E}
+.d>span{display:block;font:500 13px 'Rubik',sans-serif;text-align:center}
+.d.today>span{color:#B8236B;font-weight:700}
+.c{display:block;width:100%;border:0;background:none;cursor:pointer;color:inherit;border-radius:8px;margin-top:2px}
+.c img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:7px}
+.c em{display:block;font:500 11px/1.3 'Rubik',sans-serif;text-align:center;margin-top:2px}
+.c b{display:none}
+.c.on img{outline:3px solid #D14175}
+#card{scroll-margin-top:10px;background:#fff;border:1.5px solid #FBC5D6;border-radius:22px;padding:14px;margin-top:14px}
+#card:empty{display:none}
+#card .w{text-align:center;font-size:15px;color:#6E5A62}
+#card h2{font:700 21px/1.35 'Rubik',sans-serif;color:#D14175;text-align:center;margin:3px 0 10px;overflow-wrap:anywhere}
+.au{background:#E6F2FB;border-radius:14px;padding:9px 12px;text-align:center;font-size:15px;line-height:1.5;margin-bottom:10px}
+.pv{display:block;width:min(240px,70%);margin:0 auto;position:relative;border-radius:16px;overflow:hidden}
+.pv img{display:block;width:100%;height:auto}
+.pv.vid::after{content:"";position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:#D14175 linear-gradient(#fff,#fff) center/0 0 no-repeat}
+.pv.vid::before{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff;z-index:1;transform:translateX(3px)}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.sl div{text-align:center}
+.sl img{display:block;width:100%;border-radius:10px}
+.sl .dl{display:block;margin-top:5px;font-weight:500;font-size:14.5px;text-decoration:none;background:#D14175;color:#fff;border-radius:999px;padding:11px 4px}
+.bt{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:12px}
+.bt a,.bt button{width:100%;max-width:340px;text-align:center;font-weight:700;font-size:18px;text-decoration:none;border:0;border-radius:999px;padding:13px 18px;cursor:pointer;color:#fff;background:#D14175}
+.bt button{background:#317255}
+.sm{font-size:14px;color:#6E5A62;text-align:center;line-height:1.5}
+.cap{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.6;background:#FFFAF9;border:1.5px solid #FDE1EA;border-radius:16px;padding:12px;margin-top:12px;-webkit-user-select:text;user-select:text}
+h3{font:700 19px 'Rubik',sans-serif;text-align:center;margin:22px 0 8px}
+.r{display:flex;align-items:center;gap:11px;width:100%;text-align:start;background:#fff;border:1.5px solid #FDE1EA;border-radius:16px;padding:8px 10px;margin-top:7px;cursor:pointer;color:inherit}
+.r img{width:46px;height:58px;object-fit:cover;border-radius:8px;flex:none}
+.r span{min-width:0;flex:1}
+.r b{display:block;font-weight:500;font-size:16.5px;line-height:1.35;overflow-wrap:anywhere}
+.r small{font-size:14px;color:#6E5A62}
+.r.on{border-color:#D14175}
+.past{opacity:.6}
+.empty,.lock{text-align:center;font-size:17px;margin-top:26px;line-height:1.6}
+a:focus-visible,button:focus-visible{outline:3px solid #B8236B;outline-offset:2px}
+@media (min-width:760px){
+ .cal{gap:8px;padding:12px}.cal i{font-size:15px}.d{min-height:150px;padding:6px}.d>span{font-size:15px}
+ .c img{aspect-ratio:1/1;object-position:center 30%}.c em{font-size:13px}
+ .c b{display:block;font-weight:500;font-size:14px;line-height:1.3;text-align:center}
+ #card{max-width:640px;margin-inline:auto}#list{max-width:640px;margin:0 auto}
+ .sl{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <a class="back" href="index.html">חזרה לקיצורים</a>
+  <h1>לוח העלאת תוכן</h1>
+  <div class="links" id="links"></div>
+  <div id="main"><div class="empty">טוענת...</div></div>
+</div>
+<script type="module">
+import { $, getSecret, needKey, loadEnc } from './common.js';
+const k = getSecret(), main = $('main');
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+if (!k) { needKey(main); throw 0; }
+const MON = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'], DAY = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+const iso = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+const nice = s => { const x = new Date(s + 'T12:00'); return (x.getDay() === 6 ? 'שבת' : 'יום ' + DAY[x.getDay()]) + ', ' + x.getDate() + '.' + (x.getMonth() + 1); };
+const ME = '&authuser=hen.clinician%40gmail.com';
+const dl = f => 'https://drive.usercontent.google.com/download?id=' + f.id + '&export=download&confirm=t' + ME, view = f => 'https://drive.google.com/file/d/' + f.id + '/view?x=1' + ME;
+const link = (c, t, u) => { const a = el('a', c, t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; return a; };
+const pic = (f, alt) => { const i = el('img'); i.src = f?.th || 'icon.png'; i.alt = alt; return i; };
+let d, ym, sel;
+async function copy(text, b, cap) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    const a = el('textarea'); a.value = text; a.style.cssText = 'position:fixed;opacity:0;font-size:16px'; document.body.appendChild(a); a.focus(); a.setSelectionRange(0, text.length); try { ok = document.execCommand('copy'); } catch (e2) {} a.remove();
+  }
+  if (!ok) { const r = document.createRange(); r.selectNodeContents(cap); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  b.textContent = ok ? '✓ התיאור הועתק' : 'הטקסט מסומן, אפשר להעתיק'; setTimeout(() => { b.textContent = 'העתקת התיאור'; }, 3000);
+}
+function card(i) {
+  const c = $('card'); c.textContent = ''; if (!i) return;
+  c.append(el('div', 'w', i.kind + ', ' + nice(i.date)), el('h2', '', i.topic));
+  if (i.kind === 'ריל' && i.date >= iso(new Date())) c.appendChild(el('div', 'au', i.auto ? 'ל-TikTok ול-YouTube הסרטון עולה לבד ב-20:15. נשאר להעלות לשאר הרשתות.' : 'הסרטון לא מתוזמן ל-TikTok ול-YouTube.'));
+  const bt = el('div', 'bt'), one = i.files[0];
+  if (i.files.length > 1) {
+    const s = el('div', 'sl');
+    i.files.forEach((f, n) => { const q = el('div'), im = pic(f, 'תמונה ' + (n + 1)); if (f.id) { const a = link('', '', view(f)); a.appendChild(im); q.append(a, link('dl', 'הורדה ' + (n + 1), dl(f))); } else q.appendChild(im); s.appendChild(q); });
+    c.appendChild(s);
+  } else if (one) {
+    const a = one.id ? link('', '', view(one)) : el('div'); a.className = 'pv' + (one.v ? ' vid' : ''); a.appendChild(pic(one, one.v ? 'צפייה בסרטון' : 'צפייה בתמונה')); c.appendChild(a);
+    if (one.id) bt.appendChild(link('', 'הורדת הקובץ', dl(one)));
+    if (one.big) bt.appendChild(el('p', 'sm', 'הסרטון גדול, ולכן גוגל תשאל אם להוריד בכל זאת. לחצי שם על הכפתור וההורדה תתחיל.'));
+  }
+  if (i.files.some(f => !f.id) || !one) bt.appendChild(el('p', 'sm', 'הקובץ עדיין בהכנה להורדה.'));
+  c.appendChild(bt);
+  if (i.caption) { const b = el('button', '', 'העתקת התיאור'), cap = el('div', 'cap', i.caption); b.type = 'button'; b.onclick = () => copy(i.caption, b, cap); bt.appendChild(b); c.appendChild(cap); }
+  else c.appendChild(el('p', 'sm', 'לסטורי אין תיאור.'));
+}
+function pick(id, go) { sel = id; card(d.items.find(i => i.id === id)); document.querySelectorAll('[data-i]').forEach(e => e.classList.toggle('on', e.dataset.i === id)); if (go) $('card').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function render() {
+  const L = $('links'); L.textContent = ''; d.links.forEach(([t, u]) => L.appendChild(link('', t, u)));
+  const now = iso(new Date()), months = d.items.map(i => i.date.slice(0, 7)).concat(now.slice(0, 7)).sort(), lo = months[0], hi = months.at(-1); ym ||= now.slice(0, 7);
+  const [y, m] = ym.split('-').map(Number), its = d.items.filter(i => i.date.startsWith(ym)); main.textContent = '';
+  const nav = el('div', 'nav'), step = (n, t, lab, off) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-label', lab); b.disabled = off; b.onclick = () => { ym = iso(new Date(y, m - 1 + n, 1)).slice(0, 7); sel = null; render(); }; return b; };
+  nav.append(step(-1, '›', 'החודש הקודם', ym <= lo), el('b', '', MON[m - 1] + ' ' + y), step(1, '‹', 'החודש הבא', ym >= hi)); main.appendChild(nav);
+  const cal = el('div', 'cal'); ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'].forEach(x => cal.appendChild(el('i', '', x)));
+  const pad = new Date(y, m - 1, 1).getDay(), n = new Date(y, m, 0).getDate(); for (let i = 0; i < pad; i++) cal.appendChild(el('div', 'd out'));
+  for (let q = 1; q <= n; q++) {
+    const s = ym + '-' + String(q).padStart(2, '0'), c = el('div', 'd' + (s === now ? ' today' : '') + (s < now ? ' past' : '')); c.appendChild(el('span', '', q));
+    its.filter(i => i.date === s).forEach(i => { const b = el('button', 'c'); b.type = 'button'; b.dataset.i = i.id; b.setAttribute('aria-label', nice(s) + ', ' + i.kind + ', ' + i.topic); b.append(pic(i.files[0], ''), el('em', '', i.kind), el('b', '', i.topic)); b.onclick = () => pick(i.id, true); c.appendChild(b); });
+    cal.appendChild(c);
+  }
+  const cd = el('section'); cd.id = 'card'; const list = el('div'); list.id = 'list'; main.append(cal, cd, list);
+  list.appendChild(el('h3', '', its.length ? 'הנושאים בחודש ' + MON[m - 1] : 'אין תוכן משובץ בחודש הזה'));
+  its.forEach(i => { const r = el('button', 'r' + (i.date < now ? ' past' : '')), s = el('span'); r.type = 'button'; r.dataset.i = i.id; s.append(el('b', '', i.topic), el('small', '', nice(i.date) + ', ' + i.kind)); r.append(pic(i.files[0], ''), s); r.onclick = () => pick(i.id, true); list.appendChild(r); });
+  const def = its.find(i => i.id === sel) || its.find(i => i.date >= now) || its[0]; if (def) pick(def.id, false);
+}
+try { d = await loadEnc(k, 'upload.enc'); render(); } catch (e) { main.textContent = ''; main.appendChild(el('div', 'empty', 'הלוח לא נטען. נסי שוב בעוד כמה דקות.')); }
+const again = async () => { if (document.hidden) return; try { const n = await loadEnc(k, 'upload.enc'); if (!d || n.ts !== d.ts) { d = n; render(); } } catch (e) {} };
+setInterval(again, 300000); document.addEventListener('visibilitychange', again);
+</script>
+</body>
+</html>
