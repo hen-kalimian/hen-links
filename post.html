@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>התיאור להעלאה</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#FFFAF9">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Open Sans',sans-serif;color:#3A2225;background:#FFFAF9;padding:18px 14px 110px}
+#wrap{max-width:640px;margin:0 auto}
+h1{font:700 24px/1.35 'Rubik',sans-serif;color:#D14175;text-align:center;overflow-wrap:anywhere}
+#cap{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.6;background:#fff;border:10px solid #FDE1EA;border-radius:22px;padding:14px;margin-top:14px;-webkit-user-select:text;user-select:text}
+.bar{position:fixed;inset:auto 0 0 0;background:#FFFAF9;border-top:1px solid #FBC5D6;padding:12px 14px calc(12px + env(safe-area-inset-bottom));text-align:center}
+button{width:100%;max-width:420px;border:0;border-radius:999px;background:#D14175;color:#fff;font:700 20px 'Rubik',sans-serif;padding:15px 20px;cursor:pointer}
+button.ok{background:#317255}
+</style>
+</head>
+<body>
+<div id="wrap"><h1 id="t"></h1><div id="cap"></div></div>
+<div class="bar"><button id="b" type="button">העתקת התיאור</button></div>
+<script>
+// התיאור מגיע בתוך הקישור עצמו (אחרי ה-#), ולכן הוא לא נשמר ולא נשלח לשום שרת
+(async () => {
+  const cap = document.getElementById('cap'), b = document.getElementById('b'), t = document.getElementById('t');
+  let text = '';
+  try {
+    const raw = decodeURIComponent(location.hash.slice(1)).replace(/^d=/, '').replace(/-/g, '+').replace(/_/g, '/');
+    const u = Uint8Array.from(atob(raw), c => c.charCodeAt(0));
+    const d = JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+    text = d.c; t.textContent = d.t; cap.textContent = text;
+  } catch (e) { t.textContent = 'הקישור לא נפתח במלואו'; cap.textContent = 'אפשר להעתיק את התיאור ישירות מהמייל.'; b.parentNode.hidden = true; return; }
+  const select = () => { const r = document.createRange(); r.selectNodeContents(cap); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  b.onclick = async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const a = document.createElement('textarea'); a.value = text; a.style.cssText = 'position:fixed;opacity:0;font-size:16px'; document.body.appendChild(a); a.focus(); a.setSelectionRange(0, text.length);
+      try { ok = document.execCommand('copy'); } catch (e2) {} a.remove();
+    }
+    if (!ok) select();
+    b.className = ok ? 'ok' : ''; b.textContent = ok ? '✓ התיאור הועתק' : 'הטקסט מסומן, אפשר להעתיק';
+    setTimeout(() => { b.className = ''; b.textContent = 'העתקת התיאור'; }, 3500);
+  };
+})();
+</script>
+</body>
+</html>
